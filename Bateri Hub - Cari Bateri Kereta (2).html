@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bateri Hub - Cari Bateri Kereta</title>
+<meta name="claude:search" content="Aplikasi carian bateri kereta untuk kedai bateri. Taip nama kereta (Myvi, Saga, Vios, Hilux) dan dapat kod bateri yang sesuai, boleh tandakan stok kedai. Ada tab tips: cara jumper, cabut dan pasang bateri, baca multimeter dan alat tester bateri Duoyi, cas bateri, check alternator, diagnosis kereta tak boleh start, jenis bateri, baca label, bateri cepat habis dan cara cakap dengan pelanggan. Gaya skrin LCD pixel monokrom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+:root{--bg:#c8d2b6;--panel:#d6dfc6;--ink:#1c2916;--dim:#4d5e43;--ok:#1c2916;--bad:#7a2a1a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a11;--panel:#142317;--ink:#9fe5a0;--dim:#5f9a63;--ok:#9fe5a0;--bad:#e58a7a}}
+:root[data-theme="dark"]{--bg:#0e1a11;--panel:#142317;--ink:#9fe5a0;--dim:#5f9a63;--ok:#9fe5a0;--bad:#e58a7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dim) 1px,transparent 1.2px);background-size:8px 8px;color:var(--ink);font-family:"VT323","Courier New",monospace;font-size:20px;line-height:1.25}
+.w{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:34px;margin:0;letter-spacing:1px}
+.sub{color:var(--dim);margin:2px 0 12px}
+.box{border:2px solid var(--ink);background:var(--panel);padding:10px;margin-bottom:12px}
+.dots{border:0;border-top:2px dotted var(--ink);margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+button,input{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:8px 10px}
+button{cursor:pointer;text-transform:uppercase}
+.tabs button{flex:1;padding:8px 2px}
+button.on{background:var(--ink);color:var(--bg)}
+input{width:100%;font-size:24px;text-transform:none}
+input::placeholder{color:var(--dim)}
+.code{font-size:40px;line-height:1;border:2px solid var(--ink);display:inline-block;padding:4px 10px;background:var(--bg)}
+.car{font-size:26px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tag{border:2px solid var(--ink);padding:0 6px;display:inline-block;margin-top:6px}
+.tag.ok{background:var(--ink);color:var(--bg)}
+.tag.bad{border-style:dashed;color:var(--bad);border-color:var(--bad)}
+.dim{color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.grid button{text-align:left}
+.grid button small{display:block;color:inherit;opacity:.7;font-size:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.f input{font-size:20px}
+.hide{display:none}
+details.box summary{cursor:pointer;font-size:26px;list-style:none}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::before{content:"[+] "}
+details[open].box summary::before{content:"[-] "}
+details.box ol,details.box ul{margin:8px 0;padding-left:26px}
+details.box li{margin-bottom:6px}
+.warn{border:2px dashed var(--bad);color:var(--bad);padding:6px;margin-top:8px}
+.tip table{border-collapse:collapse;width:100%;margin:6px 0}
+.tip td{border:2px solid var(--ink);padding:3px 8px}
+.scroll{overflow-x:auto}
+.komik{border:2px solid var(--ink);background:var(--bg);padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
+.komik::before{content:"[ KOMIK ]";display:block;letter-spacing:2px;font-size:18px;color:var(--dim)}
+.viz{width:calc(100% - 24px);height:auto;display:block;border:2px solid var(--ink);background:var(--bg)}
+.viz text{fill:var(--ink);font-family:"VT323","Courier New",monospace}
+.viz .f{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.viz .l{stroke:var(--ink);stroke-width:2;fill:none}
+.viz .k{fill:var(--ink)}
+.tabs{gap:5px}
+.tabs button{font-size:18px;padding:8px 0}
+.sn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;text-transform:none}
+.row2{display:flex;gap:8px;margin-top:10px}
+.row2 button{flex:1}
+.tabs{flex-wrap:wrap}
+.tabs button{flex:1 0 30%}
+.sn4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+textarea{width:100%;font:inherit;font-size:19px;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:8px;min-height:110px;margin-top:8px}
+.lnk{flex:1;display:block;border:2px solid var(--ink);padding:8px 10px;color:var(--ink);text-decoration:none;text-transform:uppercase;text-align:center;min-height:44px}
+.sn4 button:last-child:nth-child(odd){grid-column:1/-1}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dotted var(--ink);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck input{width:26px;height:26px;min-height:0;flex:none;margin-top:1px;box-shadow:none;padding:0;accent-color:var(--ink)}
+.pbox{border-top:2px dotted var(--ink);margin-top:10px;padding-top:6px}
+.pbox div{margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:36px;padding:2px 10px;font-size:18px}
+#t2{display:none}
+/* ---- polish ---- */
+:root{--dim:#3f5036;-webkit-tap-highlight-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dim:#74b878}}
+:root[data-theme="dark"]{--dim:#74b878}
+body{font-size:21px;line-height:1.3;overflow-wrap:break-word}
+.w{padding:16px 14px 48px}
+.hd{display:flex;align-items:center;gap:14px;border:2px solid var(--ink);background:var(--panel);padding:12px 14px;box-shadow:4px 4px 0 var(--ink);margin-bottom:16px}
+.hd svg{width:60px;height:auto;flex:none}
+h1{font-size:40px;line-height:1;letter-spacing:3px}
+.sub{margin:4px 0 0;text-transform:uppercase;letter-spacing:2px;font-size:18px}
+button,input{min-height:44px}
+.tabs{gap:8px;margin-bottom:16px}
+.tabs button{font-size:22px;box-shadow:3px 3px 0 var(--ink)}
+.tabs button.on{box-shadow:none;transform:translate(3px,3px)}
+input{box-shadow:inset 3px 3px 0 var(--dim)}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px dotted var(--ink);outline-offset:2px}
+.box{box-shadow:4px 4px 0 var(--ink);margin-bottom:16px;padding:12px}
+.car{font-size:28px;line-height:1.05}
+.code{font-size:44px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink)}
+.tag{margin-top:10px;padding:2px 8px;letter-spacing:1px}
+details.box{padding:0}
+details.box>summary{padding:12px;display:flex;align-items:center;gap:6px;min-height:52px}
+details.box[open]>summary{border-bottom:2px dotted var(--ink)}
+details.box>*:not(summary){margin-left:12px;margin-right:12px}
+details.box>summary+*{margin-top:12px}
+details.box>*:last-child{margin-bottom:12px}
+details.box li::marker{font-weight:bold}
+details.box ol,details.box ul{padding-left:28px}
+.tip table{width:calc(100% - 24px);border:2px solid var(--ink);margin-top:10px;margin-bottom:10px}
+.tip td{border:0;border-bottom:2px dotted var(--ink);padding:6px 8px;vertical-align:top}
+.tip tr:last-child td{border-bottom:0}
+.tip td:first-child{width:38%;background:var(--bg)}
+.warn{padding:8px 10px;margin-top:10px}
+.warn::before{content:"! AWAS: "}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hd">
+<svg viewBox="0 0 24 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="4" height="3"/><rect x="16" y="0" width="4" height="3"/><path fill-rule="evenodd" d="M0 3h24v11H0zM2 5v7h20V5z"/><rect x="4" y="7" width="4" height="3"/><rect x="10" y="7" width="4" height="3"/><rect x="16" y="7" width="4" height="3"/></svg>
+<div><h1>BATERI HUB</h1><div class="sub">cari bateri ikut kereta</div></div>
+</header>
+
+<div class="tabs">
+<button id="t1" class="on">Cari</button>
+<button id="t6">Alat</button>
+<button id="t5">Belajar</button>
+<button id="t4">Tips</button>
+<button id="t3">Stok</button>
+<button id="t2">Kod</button>
+</div>
+
+<section id="p1">
+<input id="q1" placeholder="cth: myvi / saga 2012 / NS60L" autocomplete="off">
+<div id="ch1" class="chips"></div>
+<div id="r1" style="margin-top:12px"></div>
+</section>
+
+<section id="p2" class="hide">
+<input id="q2" placeholder="cth: NS60L / 55D23L / N70" autocomplete="off">
+<div id="ch2" class="chips"></div>
+<div id="r2" style="margin-top:12px"></div>
+</section>
+
+<section id="p3" class="hide">
+<div class="box">
+<div>TANDA bateri yang ADA stok kat kedai. Tekan kod untuk ON/OFF. Lepas ni carian kereta akan tunjuk ADA / TIADA.</div>
+<hr class="dots">
+<div id="g3" class="grid"></div>
+</div>
+<div class="box">
+<div>+ TAMBAH KERETA (kalau tak jumpa)</div>
+<div class="f">
+<input id="a1" placeholder="Jenama">
+<input id="a2" placeholder="Model">
+<input id="a3" placeholder="Tahun">
+<input id="a4" placeholder="Kod bateri">
+</div>
+<button id="ab" style="margin-top:8px;width:100%">Simpan</button>
+<div id="am" class="dim" style="margin-top:6px"></div>
+</div>
+</section>
+
+<section id="p4" class="hide tip">
+<div class="dim" style="margin-bottom:8px">Bateri tu macam tangki air. Alternator tu paip yang isi balik tangki masa enjin hidup. Tekan tajuk untuk buka.</div>
+
+<details class="box" open><summary>Nota: cara baca kod &amp; saiz bateri</summary>
+<div class="komik">Kod bateri macam saiz baju + tangan kidal atau kanan. Saiz salah = tak muat tapak. Tangan salah = kabel tak sampai. Tengok kod bateri lama dulu, jangan teka.</div>
+<div><b>1) PETA MINDA: BACA KOD</b></div>
+<svg class="viz" viewBox="0 0 360 210" role="img" aria-label="Peta minda kod bateri 46B24L">
+<g class="l"><line x1="180" y1="107" x2="70" y2="31"/><line x1="180" y1="107" x2="290" y2="31"/><line x1="180" y1="107" x2="70" y2="179"/><line x1="180" y1="107" x2="290" y2="179"/></g>
+<rect class="f" x="115" y="82" width="130" height="50"/>
+<text x="180" y="118" text-anchor="middle" font-size="34">46B24L</text>
+<rect class="f" x="5" y="5" width="130" height="52"/><text x="70" y="28" text-anchor="middle" font-size="24">46</text><text x="70" y="48" text-anchor="middle" font-size="16">kuat (kapasiti)</text>
+<rect class="f" x="225" y="5" width="130" height="52"/><text x="290" y="28" text-anchor="middle" font-size="24">B</text><text x="290" y="48" text-anchor="middle" font-size="16">saiz badan (A-H)</text>
+<rect class="f" x="5" y="153" width="130" height="52"/><text x="70" y="176" text-anchor="middle" font-size="24">24</text><text x="70" y="196" text-anchor="middle" font-size="16">panjang +/- 24 cm</text>
+<rect class="f" x="225" y="153" width="130" height="52"/><text x="290" y="176" text-anchor="middle" font-size="24">L</text><text x="290" y="196" text-anchor="middle" font-size="16">positif kiri</text>
+</svg>
+<div class="dim">Huruf saiz badan: A kecil, makin ke H makin lebar dan tinggi.</div>
+
+<div style="margin-top:12px"><b>2) ARAH TERMINAL: L ATAU R</b></div>
+<svg class="viz" viewBox="0 0 360 170" role="img" aria-label="Beza bateri L dan R">
+<text x="90" y="18" text-anchor="middle" font-size="20">L = positif KIRI</text>
+<rect class="f" x="10" y="26" width="160" height="104"/>
+<circle class="k" cx="42" cy="46" r="12"/><text x="42" y="53" text-anchor="middle" font-size="22" style="fill:var(--bg)">+</text>
+<circle class="f" cx="138" cy="46" r="12"/><text x="138" y="53" text-anchor="middle" font-size="22">-</text>
+<rect class="l" x="30" y="84" width="120" height="36"/><text x="90" y="109" text-anchor="middle" font-size="18">LABEL</text>
+<text x="270" y="18" text-anchor="middle" font-size="20">R = positif KANAN</text>
+<rect class="f" x="190" y="26" width="160" height="104"/>
+<circle class="f" cx="222" cy="46" r="12"/><text x="222" y="53" text-anchor="middle" font-size="22">-</text>
+<circle class="k" cx="318" cy="46" r="12"/><text x="318" y="53" text-anchor="middle" font-size="22" style="fill:var(--bg)">+</text>
+<rect class="l" x="210" y="84" width="120" height="36"/><text x="270" y="109" text-anchor="middle" font-size="18">LABEL</text>
+<text x="180" y="156" text-anchor="middle" font-size="16">kau berdiri: label menghadap kau, terminal di hujung jauh</text>
+</svg>
+<div class="dim">S kat hujung kod (LS, RS) = kepala terminal standard (lebih besar). Tiada S = kepala lebih kecil. ST (LST, RST) tak jumpa dalam sumber, semak dengan senior. Arah L / R ikut gambar ni, tapi sumber lain pandang dari arah lain, jadi sentiasa banding dengan bateri lama.</div>
+
+<div style="margin-top:12px"><b>3) BANDING SAIZ (PANJANG)</b></div>
+<svg class="viz" viewBox="0 0 360 232" role="img" aria-label="Banding panjang saiz bateri">
+<g class="k"><rect x="112" y="8" width="87" height="16"/><rect x="112" y="32" width="106" height="16"/><rect x="112" y="56" width="110" height="16"/><rect x="112" y="80" width="120" height="16"/><rect x="112" y="104" width="143" height="16"/><rect x="112" y="128" width="189" height="16"/><rect x="112" y="152" width="235" height="16"/><rect x="112" y="176" width="235" height="16"/><rect x="112" y="200" width="239" height="16"/></g>
+<g font-size="17"><text x="4" y="22">B19 NS40</text><text x="4" y="46">D23 55D23</text><text x="4" y="70">B24 NS60</text><text x="4" y="94">D26 NS70</text><text x="4" y="118">D31 N70Z</text><text x="4" y="142">E41 N100</text><text x="4" y="166">F51 N120</text><text x="4" y="190">G51 N150</text><text x="4" y="214">H52 N200</text></g>
+<g font-size="17" style="fill:var(--bg)"><text x="116" y="22" style="fill:var(--bg)">19</text><text x="116" y="46" style="fill:var(--bg)">23</text><text x="116" y="70" style="fill:var(--bg)">24</text><text x="116" y="94" style="fill:var(--bg)">26</text><text x="116" y="118" style="fill:var(--bg)">31</text><text x="116" y="142" style="fill:var(--bg)">41</text><text x="116" y="166" style="fill:var(--bg)">51</text><text x="116" y="190" style="fill:var(--bg)">51</text><text x="116" y="214" style="fill:var(--bg)">52</text></g>
+</svg>
+<div class="dim">Panjang anggaran (cm) dari dua nombor dalam kod. Huruf D lebih lebar dan tinggi daripada B, jadi B24 panjang tapi kurus, D23 sedikit pendek tapi gemuk. NS40 = 38B18 / 38B19 / 38B20, NS60 = 46B24 / 55B24.</div>
+
+<div style="margin-top:12px"><b>JADUAL PENUH</b></div>
+<div><b>BAHAGIAN KOD</b> (contoh <b>46B24L</b>):</div>
+<table>
+<tr><td>46</td><td>Kapasiti. Angka besar = lebih kuat</td></tr>
+<tr><td>B</td><td>Kumpulan saiz (lebar x tinggi)</td></tr>
+<tr><td>24</td><td>Panjang lebih kurang 24 cm</td></tr>
+<tr><td>L / R</td><td>L = positif kiri, R = positif kanan. Tiada L / R biasanya = R</td></tr>
+<tr><td>NS</td><td>New Series. Nama sistem lama Jepun. NS40 dan NS60 setara dengan beberapa kod JIS (rujuk bawah)</td></tr>
+</table>
+<div><b>NOTA RIZ (DIBETULKAN):</b></div>
+<table>
+<tr><td>NS40</td><td>Setara siri B19: 38B19, 40B19, 50B19. 38B18 tak jumpa dalam senarai JIS (yang ada B19 dan B20)</td></tr>
+<tr><td>46B24 (tiada L/R)</td><td>Biasanya positif KANAN (R), kepala kecil. Nota asal kau tulis kiri, itu tak tepat</td></tr>
+<tr><td>B24R</td><td>Positif kanan, kepala kecil</td></tr>
+<tr><td>B24L</td><td>Positif kiri, kepala kecil</td></tr>
+<tr><td>B24RS</td><td>Positif kanan, kepala BESAR (standard)</td></tr>
+<tr><td>B24LS</td><td>Positif kiri, kepala BESAR (standard)</td></tr>
+<tr><td>L / LST</td><td>Positif kiri. Huruf ST tak jumpa dalam sumber (nota kau: kepala kecil)</td></tr>
+<tr><td>R / RST</td><td>Positif kanan. Huruf ST sama, semak</td></tr>
+</table>
+<div class="warn">L / R pasti. S = kepala standard (besar) ikut sumber Malaysia dan Australia, tapi ada satu sumber tulis sebaliknya. ST tak pasti. Sentiasa banding dengan bateri lama dan tanya senior.</div>
+<div style="margin-top:12px"><b>JADUAL SAIZ</b> (ikut senarai Ooisay):</div>
+<table>
+<tr><td>B19 (NS40)</td><td>Setara: 40B19, 44B19, 46B20, 50B20, 55B20. Contoh: Myvi, Axia</td></tr>
+<tr><td>B24 (NS60)</td><td>Setara: 46B24, 55B24, 60B24, 65B24. Contoh: Vios 2013-2021</td></tr>
+<tr><td>D23 (55D23)</td><td>Saiz sederhana besar</td></tr>
+<tr><td>D26 (NS70)</td><td>Saiz besar</td></tr>
+<tr><td>D31 (N70Z / NX120-7)</td><td>Saiz besar</td></tr>
+<tr><td>E41 (N100)</td><td>Lebih besar</td></tr>
+<tr><td>F51 (N120)</td><td>Lebih besar</td></tr>
+<tr><td>G51 (N150)</td><td>Lebih besar</td></tr>
+<tr><td>H52 (N200)</td><td>Paling besar dalam senarai</td></tr>
+<tr><td>DIN-B (4DTL)</td><td>Jenis lain, semak bateri lama</td></tr>
+</table>
+<div><b>KOD EROPAH (DIN):</b></div>
+<table>
+<tr><td>LN0</td><td>DIN40 / DIN44</td></tr>
+<tr><td>LN1</td><td>DIN43 / DIN45</td></tr>
+<tr><td>LN2</td><td>DIN55</td></tr>
+<tr><td>LN3</td><td>DIN66 (ada versi DIN70)</td></tr>
+<tr><td>LN4</td><td>DIN80</td></tr>
+<tr><td>LN5</td><td>DIN88 / DIN100 (ada DIN95)</td></tr>
+<tr><td>LN6</td><td>DIN110 (ada DIN105)</td></tr>
+</table>
+<div><b>BATERI EFB / AGM (ECO IDLE, START-STOP):</b></div>
+<table>
+<tr><td>M42 / M42R</td><td>EFB, setara 60B20L / 55B20L (R = 60B20R / 55B20R). Myvi Eco Idle</td></tr>
+<tr><td>N55 / 80B24L</td><td>EFB saiz NS60</td></tr>
+<tr><td>Q85 / 115D23L</td><td>EFB saiz 55D23</td></tr>
+<tr><td>LN3 (DIN70) EFB</td><td>EFB Eropah</td></tr>
+<tr><td>LN4 / LN5 / LN6 AGM</td><td>AGM: DIN80, DIN95, DIN105</td></tr>
+</table>
+<div style="margin-top:12px"><b>CUBA BACA KOD:</b></div>
+<input id="dc" placeholder="cth: 46B24L / NS60L / 55D23R" autocomplete="off">
+<div id="do" class="dim" style="margin-top:8px"></div>
+</details>
+
+<details class="box"><summary>Jumper guna kereta lain</summary>
+<div class="komik">Ah Boy (kereta mati) mengantuk kelas pagi. Abang Senior (kereta hidup) hulur tenaga. Merah jumpa merah, dua-dua kawan baik (+ ke +). Hitam last jangan sentuh terminal Ah Boy, letak kat besi, kalau tak Ah Boy “spark” depan crush. Hafal: <b>LAST PASANG, FIRST CABUT.</b></div>
+<div class="dim">Guna kabel jumper + kereta lain yang bateri elok (kereta penderma).</div>
+<ol>
+<li>Parking dua kereta dekat, tapi <b>jangan bersentuhan</b>. Matikan enjin, handbrake tarik, lampu dan aircond off.</li>
+<li>Kabel <b>MERAH</b> hujung 1: ke terminal <b>+</b> bateri kereta MATI.</li>
+<li>Kabel <b>MERAH</b> hujung 2: ke terminal <b>+</b> bateri kereta penderma.</li>
+<li>Kabel <b>HITAM</b> hujung 1: ke terminal <b>-</b> bateri kereta penderma.</li>
+<li>Kabel <b>HITAM</b> hujung 2: ke <b>besi/bolt kosong</b> kat enjin kereta mati, jauh dari bateri. <b>Jangan</b> ke terminal - bateri mati.</li>
+<li>Hidupkan kereta penderma, biar 3-5 minit (tekan minyak sikit).</li>
+<li>Cuba start kereta mati. Kalau tak hidup, tunggu 2 minit lagi dan cuba semula.</li>
+<li><b>Cabut ikut terbalik:</b> hitam dari besi, hitam dari penderma, merah dari penderma, merah dari kereta mati.</li>
+<li>Biar kereta tadi hidup / drive 20-30 minit supaya bateri terisi.</li>
+</ol>
+<div class="warn">JANGAN jumper kalau bateri retak, bocor, kembung atau beku. Pakai cermin mata. Jangan terbalik + dan -, boleh rosak ECU. Kereta Euro biasanya ada titik jumper khas kat bonet, semak manual.</div>
+</details>
+
+<details class="box"><summary>Jumper guna bateri spare (dalam kotak)</summary>
+<div class="komik">Bateri spare ni macam roommate yang bagi pinjam Red Bull. Check dulu dia ada 12.6V, jangan pinjam Red Bull yang dah basi. Letak atas lantai, tegak, bukan atas enjin. Lepas Ah Boy sedar (enjin hidup), cepat pulangkan (cabut kabel), nanti roommate kepanasan.</div>
+<div class="dim">Guna bateri elok yang tak dalam kereta, contoh bateri baru atau bateri stok kedai, untuk hidupkan kereta yang bateri dah mati.</div>
+<div><b>SEBELUM MULA:</b></div>
+<ul>
+<li>Semak bateri spare dengan multimeter: kena <b>12.6V ke atas</b> (penuh).</li>
+<li>Mesti <b>12V</b> sama macam kereta. Ah (saiz) lebih kurang sama atau lebih besar lagi bagus.</li>
+<li>Letak bateri spare kat tanah / lantai sebelah kereta, <b>tegak dan stabil</b>. Jangan letak atas enjin atau atas besi yang boleh litar pintas.</li>
+<li>Kereta off, kunci cabut, lampu dan aircond off, handbrake tarik.</li>
+</ul>
+<div><b>PASANG:</b></div>
+<ol>
+<li>Kabel <b>MERAH</b> hujung 1: ke terminal <b>+</b> bateri kereta MATI.</li>
+<li>Kabel <b>MERAH</b> hujung 2: ke terminal <b>+</b> bateri spare.</li>
+<li>Kabel <b>HITAM</b> hujung 1: ke terminal <b>-</b> bateri spare.</li>
+<li>Kabel <b>HITAM</b> hujung 2: ke <b>besi/bolt kosong</b> kat enjin kereta mati, jauh dari bateri. Bukan terminal - bateri mati.</li>
+<li>Tunggu 1-2 minit, bagi bateri spare &quot;tolong&quot; bateri mati sikit.</li>
+<li>Start kereta. Jangan pusing starter lebih 5-10 saat sekali. Kalau tak hidup, rehat 1 minit, cuba lagi.</li>
+<li><b>Cabut cepat</b> lepas enjin hidup, ikut terbalik: hitam dari besi, hitam dari spare, merah dari spare, merah dari kereta.</li>
+<li>Drive atau biar enjin hidup 20-30 minit supaya bateri kereta terisi.</li>
+</ol>
+<div class="dim"><b style="color:var(--ink)">Beza dengan jumper kereta lain:</b> bateri spare tak ada enjin yang cas dia. Jadi dia cuma bagi &quot;tolak&quot; sekali je. Kalau kereta masih tak hidup, mungkin bateri spare kecil sangat, atau masalah bukan bateri (starter, kabel, alternator).</div>
+<div class="warn">Hujung kabel merah dan hitam jangan sampai bersentuhan, boleh berpercikan api. Jauhkan muka, tangan dan kabel dari kipas dan tali enjin masa start. Jangan biar kabel tersambung lama lepas enjin hidup, alternator akan cas bateri spare dan boleh panas.</div>
+</details>
+
+<details class="box"><summary>Cabut dan pasang bateri</summary>
+<div class="komik"><b>CABUT:</b> Negatif (-) keluar dulu, dia penakut, cepat lari. <b>PASANG:</b> Positif (+) masuk dulu, dia ketua kelas. Negatif masuk last. Spanar jangan sentuh besi bila pegang positif, kalau tak “ZAP”, kena tengking lecturer.</div>
+<div><b>CABUT:</b></div>
+<ol>
+<li>Matikan enjin, cabut kunci, tutup semua suis.</li>
+<li>Cabut <b>NEGATIF (-)</b> dulu. Hitam, tanda -.</li>
+<li>Lepas tu cabut <b>POSITIF (+)</b>. Merah, tanda +.</li>
+<li>Buka pengepit / bracket bateri, angkat bateri. Berat 10-20kg, bengkokkan lutut.</li>
+</ol>
+<div><b>PASANG:</b></div>
+<ol>
+<li>Bersihkan tapak dan terminal. Kalau ada karat putih, gosok bersih.</li>
+<li>Letak bateri baru, pastikan terminal + dan - sebelah yang betul. Kunci pengepit.</li>
+<li>Pasang <b>POSITIF (+)</b> dulu.</li>
+<li>Pasang <b>NEGATIF (-)</b> last.</li>
+<li>Ketat dengan tangan cukup, jangan terlalu kuat sampai terminal retak. Sapu sikit grease.</li>
+</ol>
+<div class="dim"><b style="color:var(--ink)">Kenapa negatif dulu bila cabut?</b> Negatif tu sambung ke badan kereta. Kalau spanar kau terkena besi masa kau buka + sementara - masih ada, ia akan percikan api (spark). Cabut - dulu, litar dah putus, selamat. Pasang pun sebab sama, - last supaya tak spark.</div>
+<div class="warn">Lepas pasang, radio / jam / tetapan tingkap auto mungkin reset. Kereta Euro atau yang ada start-stop kadang kena register bateri baru guna scanner.</div>
+</details>
+
+<details class="box"><summary>Baca multimeter digital</summary>
+<div class="komik">Dial DC Volt (garis lurus), merah +, hitam -. <b>12.6V</b> = lepas tidur 8 jam, power. <b>12.4V</b> = lepas lunch, 75%. <b>12.2V</b> = kelas pukul 3, mamai. <b>12.0V</b> = exam esok tak study. <b>Bawah 11.8V</b> = dah koma. Masa start jatuh bawah lebih kurang 9.6V = bateri tak larat.</div>
+<ol>
+<li>Pusing dial ke <b>DC Volt</b> (tanda V dengan garis lurus). Pilih 20V.</li>
+<li>Wayar <b>MERAH</b> ke terminal +. Wayar <b>HITAM</b> ke terminal -.</li>
+<li>Baca nombor kat skrin. Ukur masa <b>enjin mati</b>. Kalau baru drive, tunggu 30 minit atau hidupkan lampu 1 minit untuk buang cas palsu.</li>
+</ol>
+<table>
+<tr><td>12.6V ke atas</td><td>Penuh, elok</td></tr>
+<tr><td>12.4V</td><td>Lebih kurang 75%</td></tr>
+<tr><td>12.2V</td><td>Lebih kurang 50%, kena cas</td></tr>
+<tr><td>12.0V</td><td>Lebih kurang 25%, lemah</td></tr>
+<tr><td>bawah 11.8V</td><td>Hampir kosong. Cas dulu, kalau tak boleh tahan cas, tukar</td></tr>
+</table>
+<div class="dim"><b style="color:var(--ink)">Test masa start:</b> ukur sambil kawan start enjin. Voltan jatuh sekejap, tapi kalau jatuh bawah lebih kurang 9.6V, bateri dah lemah.</div>
+<div class="dim" style="margin-top:6px">Skrin tunjuk tanda - (minus)? Kau terbalik wayar. Tak rosak, tukar je.</div>
+</details>
+
+<details class="box"><summary>Cara cas bateri</summary>
+<div class="komik">Cas bateri macam makan nasi: jangan paksa cepat kenyang (arus lebih kurang 10% Ah), nanti tercekik. Cas kat tempat berudara, jauh api, sebab bateri ada gas macam kawan lepas makan nasi kandar. <b>Pasang klip dulu baru ON. Cabut: OFF dulu baru buka klip.</b></div>
+<ol>
+<li>Cas kat tempat berudara, jauh dari api dan rokok. Bateri keluarkan gas yang boleh meletup.</li>
+<li>Charger <b>OFF</b> dan plug cabut dulu.</li>
+<li>Klip <b>MERAH</b> ke terminal +. Klip <b>HITAM</b> ke terminal -.</li>
+<li>Pilih arus (Ampere): kira-kira <b>10% daripada Ah bateri</b>. Contoh bateri 45Ah, cas 4-5A. Cas perlahan lagi bagus untuk bateri.</li>
+<li>Pasang plug dan ON. Tunggu sampai charger tunjuk penuh (lampu hijau) atau 4-12 jam ikut keadaan bateri.</li>
+<li>Tengok dengan multimeter bila siap: 12.6V - 12.8V (enjin mati, tunggu sekejap).</li>
+<li><b>Cabut:</b> OFF charger dulu, cabut plug, baru buka klip hitam, lepas tu merah.</li>
+</ol>
+<div class="dim"><b style="color:var(--ink)">Bateri biasa (ada penutup sel):</b> semak paras air. Kalau rendah, tambah <b>air suling</b> sampai paras. Jangan guna air paip. Bateri MF (sealed, tak boleh buka) tak payah.</div>
+<div class="warn">Berhenti cas kalau bateri panas sangat, kembung, atau bau telur busuk. Jangan cas bateri yang beku atau retak.</div>
+</details>
+
+<details class="box"><summary>Guna alat tester bateri (Duoyi)</summary>
+<div class="komik">MAX = had atas, mesti bawah 15.0V (jangan over-claim). MIN = had bawah, mesti 13.3V ke atas (jangan malas). Urutan: test bateri (enjin mati) dulu, baru alternator (enjin hidup). Periksa pelajar sihat ke tak dulu, baru tuduh cikgu salah ajar.</div>
+<div class="dim">Satu alat, dua kerja: test kesihatan bateri dan test alternator. Menu boleh beza sikit ikut model, semak manual alat kalau ragu.</div>
+<div><b>URUTAN BETUL:</b> test bateri dulu, baru alternator.</div>
+<div style="margin-top:8px"><b>1) TEST KESIHATAN BATERI (enjin mati)</b></div>
+<ol>
+<li>Klip <b>MERAH</b> ke +, <b>HITAM</b> ke - bateri. Pastikan klip cengkam kuat, terminal bersih.</li>
+<li>Pilih mod test bateri guna butang atas/bawah dan <b>ENTER</b>.</li>
+<li>Masukkan jenis dan <b>CCA</b> ikut label atas bateri.</li>
+<li>Alat keluarkan voltan, CCA sebenar dan peratus kesihatan. CCA sebenar jauh bawah label (biasa bawah lebih kurang 70%) atau kesihatan rendah = bateri lemah, cadang tukar.</li>
+</ol>
+<div style="margin-top:8px"><b>2) TEST ALTERNATOR / CAS (enjin hidup)</b></div>
+<ol>
+<li>Pilih mod test cas (charging).</li>
+<li>Hidupkan enjin. Biar idle, lepas tu naikkan ke lebih kurang 2000 rpm. Buka lampu dan aircond untuk beban.</li>
+<li>Baca skrin:</li>
+</ol>
+<table>
+<tr><td>MAX</td><td>Voltan tertinggi yang alat rekod. Mesti <b>bawah 15.0V</b></td></tr>
+<tr><td>VOLT</td><td>Bacaan masa ni (live)</td></tr>
+<tr><td>MIN</td><td>Voltan terendah yang alat rekod. Mesti <b>13.3V ke atas</b></td></tr>
+</table>
+<div class="dim">Nombor lepas tanda &lt; tu had alat. Contoh skrin: MAX 13.40V &lt; 15.0V (OK). MIN 13.25V &lt; 13.3V (MIN jatuh sikit bawah had, cas <b>lemah / borderline</b>).</div>
+<div style="margin-top:8px"><b>CONTOH LULUS (test cas):</b></div>
+<table>
+<tr><td>MAX</td><td>14.64V &lt; 15.0V, OK</td></tr>
+<tr><td>VOLT</td><td>14.50V (live)</td></tr>
+<tr><td>MIN</td><td>13.73V &gt; 13.3V, OK</td></tr>
+</table>
+<div class="dim">Tanda &gt; atau &lt; tunjuk bacaan berbanding had. MIN mesti lebih besar daripada 13.3V. MAX mesti lebih kecil daripada 15.0V. Dua-dua OK = alternator lulus.</div>
+<div style="margin-top:8px"><b>SKRIN TEST BATERI:</b></div>
+<table>
+<tr><td>GREAT</td><td>Status keseluruhan: baik</td></tr>
+<tr><td>V</td><td>Voltan bateri masa test</td></tr>
+<tr><td>CCA</td><td>Kuasa start yang alat kira. Banding dengan CCA pada label bateri</td></tr>
+<tr><td>SOC</td><td>Tahap cas (%)</td></tr>
+<tr><td>SOH</td><td>Kesihatan bateri (%)</td></tr>
+<tr><td>mΩ</td><td>Rintangan dalam. Makin kecil, makin elok</td></tr>
+</table>
+<div class="dim">Contoh skrin: 14.53V, 843 CCA, SOC 100%, SOH 100%, 3.3 mΩ, status GREAT. Kalau voltan atas 14V, enjin tengah hidup atau bateri tengah dicas, jadi SOC boleh nampak tinggi. Untuk test kesihatan yang lebih jujur, test masa enjin mati.</div>
+<div class="warn">Satu bacaan pada idle belum cukup untuk cakap alternator rosak. Ulang pada 2000 rpm dengan beban, check tali, terminal dan test bateri dulu sebelum cadang tukar alternator.</div>
+</details>
+
+<details class="box"><summary>Check dan baca alternator</summary>
+<div class="komik">Alternator = kerja part-time bateri. Masa enjin hidup, dia isi duit balik poket bateri. Voltan masih 12.x? Dia ponteng kerja. <b>13.8-14.7V</b> = rajin. <b>15V ke atas</b> = overtime sampai bateri “masak”. Jangan cabut terminal masa enjin hidup, macam cabut plug masa kawan tengah save assignment.</div>
+<div class="dim">Alternator isi balik bateri masa enjin hidup. Kalau dia mati, bateri baru pun akan habis juga.</div>
+<ol>
+<li>Set multimeter DC Volt 20V, merah ke +, hitam ke - bateri.</li>
+<li>Hidupkan enjin, biar idle. Baca voltan.</li>
+<li>Naikkan minyak ke 2000 rpm (kawan tolong). Baca lagi.</li>
+<li><b>Test beban:</b> buka lampu besar, aircond, blower, wiper. Baca lagi.</li>
+</ol>
+<table>
+<tr><td>13.3V hingga bawah 15.0V</td><td>Lulus ikut alat. Kebiasaan elok biasanya 13.8V - 14.7V</td></tr>
+<tr><td>bawah 13.3V</td><td>Cas lemah. Alternator lemah / tali kendur / wayar longgar / bateri teruk</td></tr>
+<tr><td>sama dengan bateri (12.x)</td><td>Alternator tak mengecas langsung</td></tr>
+<tr><td>15.0V ke atas</td><td>Cas berlebihan, regulator rosak, bateri boleh &quot;masak&quot;</td></tr>
+<tr><td>jatuh bawah 13.3V bila beban dibuka</td><td>Alternator makin lemah</td></tr>
+</table>
+<div><b>Tanda alternator bermasalah:</b></div>
+<ul>
+<li>Lampu bateri menyala kat dashboard</li>
+<li>Lampu depan malap, naik turun</li>
+<li>Bateri cepat habis walaupun baru</li>
+<li>Bunyi mengerang / bising kat enjin</li>
+<li>Bau getah / wayar terbakar</li>
+</ul>
+<div class="dim" style="margin-top:6px">Tengok juga <b>tali (belt)</b> alternator: kendur, retak, licin = masalah. Pastikan terminal bateri ketat dan tak karat.</div>
+<div class="warn">JANGAN cabut terminal bateri masa enjin hidup untuk test. Cara lama tu boleh rosakkan ECU dan alternator.</div>
+</details>
+
+<details class="box"><summary>Kereta tak boleh start: bateri ke starter?</summary>
+<div class="komik">Klik-klik laju, lampu malap = bateri mengantuk. Satu klik, lampu kekal terang = starter yang malas. Senyap terus = bateri kosong atau terminal longgar. <b>Test cepat:</b> buka lampu, pusing kunci. Malap = bateri. Terang = starter.</div>
+<div class="dim">Dengar bunyi dan tengok lampu dashboard masa pusing kunci. Dua benda ni dah cakap banyak.</div>
+<table>
+<tr><td>Senyap terus, dashboard tak menyala</td><td>Bateri kosong, atau terminal longgar / karat / putus</td></tr>
+<tr><td>Klik-klik laju, dashboard malap atau padam</td><td>Bateri lemah. Jumper atau cas</td></tr>
+<tr><td>Pusing perlahan (rrr...rrr)</td><td>Bateri lemah, atau terminal karat / kabel bermasalah</td></tr>
+<tr><td>Satu klik kuat, lepas tu senyap, lampu dashboard KEKAL terang</td><td>Selalunya starter / solenoid / sambungan starter. Bateri biasanya OK</td></tr>
+<tr><td>Pusing laju dan elok tapi tak hidup</td><td>Bukan bateri. Masalah minyak, api atau sensor</td></tr>
+<tr><td>Hidup lepas jumper, tapi mati balik lepas cabut atau lepas drive</td><td>Alternator tak mengecas</td></tr>
+</table>
+<div><b>TEST CEPAT:</b></div>
+<ol>
+<li>Buka lampu depan, lepas tu pusing kunci.</li>
+<li>Lampu <b>malap teruk atau padam</b> = bateri. Lampu <b>kekal terang</b> tapi cuma klik = starter.</li>
+<li>Ukur multimeter: enjin mati kena <b>12.4V ke atas</b>. Masa start, kalau jatuh bawah lebih kurang <b>9.6V</b> = bateri lemah.</li>
+<li>Goyang terminal bateri. Kalau bergerak, ketatkan dulu, kadang itu je masalah.</li>
+</ol>
+</details>
+
+<details class="box"><summary>Jenis bateri: konvensional, MF, EFB, AGM</summary>
+<div class="komik">Konvensional = budak hostel murah, kena top up air. MF = budak rajin, tak payah dijaga. EFB = budak sukan, tahan start-stop. AGM = budak straight A, mahal tapi power. <b>Boleh naik kelas, jangan turun kelas.</b></div>
+<div class="dim">Fikir macam tangki. Makin tinggi jenis, makin kuat tahan guna dan cas berulang.</div>
+<table>
+<tr><td>Konvensional</td><td>Bateri air. Ada penutup sel, kena top up air suling. Murah</td></tr>
+<tr><td>MF (Maintenance Free)</td><td>Tertutup, tak payah top up. Paling biasa untuk kereta biasa</td></tr>
+<tr><td>EFB</td><td>Lebih tahan turun naik cas. Untuk kereta start-stop asas</td></tr>
+<tr><td>AGM</td><td>Paling tahan dan mahal. Untuk start-stop lanjutan, kereta banyak elektronik, banyak kereta Euro</td></tr>
+</table>
+<div><b>PERATURAN EMAS:</b></div>
+<ul>
+<li>Boleh <b>naik taraf</b> (contoh konvensional ke MF).</li>
+<li>Jangan <b>turun taraf</b>. Kereta asal EFB atau AGM jangan ganti bateri biasa, ia cepat rosak.</li>
+<li>Kereta asal AGM, ganti dengan AGM.</li>
+<li>Kereta start-stop dan Euro biasanya kena register bateri baru guna scanner.</li>
+</ul>
+<div class="warn">Tak pasti? Tengok label bateri lama dan tanya senior sebelum jual.</div>
+</details>
+
+<details class="box"><summary>Baca label bateri</summary>
+<div class="komik">Ah = saiz tangki, tahan lama. CCA = kuat tolak masa pagi sejuk. Kod saiz = saiz baju, salah saiz tak muat. L/R = tangan kiri atau kanan, salah tangan kabel tak sampai. Stok yang lama “tidur” kat rak? Ukur voltan dulu, kena 12.6V ke atas baru boleh jual.</div>
+<table>
+<tr><td>Voltan (12V)</td><td>Kereta biasa semua 12V</td></tr>
+<tr><td>Ah (Ampere-hour)</td><td>Saiz tangki. Makin besar, makin lama tahan bekalkan kuasa</td></tr>
+<tr><td>CCA (Cold Cranking Amps)</td><td>Kuasa tolak masa start. Makin tinggi, makin kuat tolak enjin</td></tr>
+<tr><td>Kod saiz (cth NS60L, 55D23L)</td><td>Ukuran bateri dan sebelah mana terminal +. Kena sama dengan bateri lama</td></tr>
+<tr><td>Tarikh pengeluaran</td><td>Ada kod atau sticker. Cara baca beza ikut jenama, tanya supplier</td></tr>
+</table>
+<div><b>TIPS UNTUK STOK:</b></div>
+<ul>
+<li>Bateri yang lama duduk dalam stok boleh turun voltan. Ukur sebelum jual: kena <b>12.6V ke atas</b>.</li>
+<li>Kalau voltan rendah, cas dulu. Jangan jual bateri baru yang dah lemah.</li>
+<li>Pilih bateri dengan CCA sama atau lebih tinggi daripada bateri lama.</li>
+<li>Kod L / R (terminal) salah = kabel tak sampai. Banding dengan bateri lama.</li>
+</ul>
+</details>
+
+<details class="box"><summary>Bateri cepat habis walaupun baru</summary>
+<div class="komik">Bateri baru tapi cepat habis? Suspek: (1) terminal longgar, (2) alternator ponteng, (3) kereta jarang jalan, (4) hantu makan bateri (arus bocor: dashcam, audio, alarm). Hantu biasa makan 0.02-0.05A. Lebih <b>0.1A</b> = hantu lapar. Jangan start enjin masa meter masih tersambung.</div>
+<div class="dim">Selalunya bukan bateri yang salah. Check ikut urutan ni.</div>
+<ol>
+<li><b>Terminal</b>: longgar atau karat? Bersih dan ketatkan.</li>
+<li><b>Alternator</b>: test cas (tab ini). Kalau cas lemah, bateri baru pun habis balik.</li>
+<li><b>Pemakaian</b>: kereta jarang drive atau selalu perjalanan pendek, bateri tak sempat terisi.</li>
+<li><b>Arus bocor (parasitic drain)</b>: ada benda makan bateri masa kereta mati. Biasa: dashcam, audio tambahan, alarm, lampu dalam yang tak padam, relay lekat.</li>
+</ol>
+<div><b>CARA TEST ARUS BOCOR:</b></div>
+<ol>
+<li>Tutup semua: enjin, lampu, aircond, radio. Tutup pintu (kalau perlu, tekan suis pintu supaya kereta anggap pintu tutup).</li>
+<li>Tunggu 15-30 minit supaya sistem kereta &quot;tidur&quot;.</li>
+<li>Cabut terminal <b>negatif (-)</b>.</li>
+<li>Set multimeter ke <b>DC Amp (10A)</b>. Pindah wayar merah ke port 10A.</li>
+<li>Sambung multimeter di antara terminal - bateri dan kabel - yang dicabut tadi.</li>
+<li>Baca: biasa lebih kurang <b>0.02A - 0.05A</b> (20-50 mA). Lebih <b>0.1A</b> = bocor.</li>
+<li>Kalau bocor, cabut fius satu-satu. Bila bacaan jatuh, itu litar yang bocor.</li>
+</ol>
+<div class="warn">Jangan start enjin atau pusing kunci masa multimeter masih disambung, fius meter boleh putus. Jangan buka pintu atau hidupkan suis masa test.</div>
+</details>
+
+<details class="box"><summary>Cara cakap dengan pelanggan</summary>
+<div class="komik">Cakap macam kawan, bukan macam notis universiti. Tunjuk bacaan, jangan cakap kosong. Tak pasti? “Kejap bang, saya tanya senior.” Lagi hebat daripada reka cerita. Pelanggan jujur akan datang balik.</div>
+<div class="dim">Pendek, jelas, jangan guna jargon. Tunjuk bacaan alat, pelanggan lebih percaya.</div>
+<ul>
+<li><b>Bateri memang lemah:</b> &quot;Saya dah test, bateri awak dah lemah. Tengok ni, masa start voltan jatuh banyak. Memang kena tukar.&quot;</li>
+<li><b>Bateri OK, alternator lemah:</b> &quot;Bateri awak masih elok. Masalah kat alternator, dia tak cas cukup. Kalau tukar bateri je, nanti habis lagi.&quot;</li>
+<li><b>Bateri cuma kosong:</b> &quot;Bateri ni tak rosak, cuma kosong. Kita cas dulu atau jumper, lepas tu test balik.&quot;</li>
+<li><b>Tak pasti:</b> &quot;Kejap ya, saya tanya senior dulu.&quot; Lebih baik jujur daripada salah cakap.</li>
+</ul>
+<div><b>TIPS:</b></div>
+<ul>
+<li>Tunjuk bacaan kat skrin alat, bukan cakap kosong.</li>
+<li>Terangkan masa warranty dan syarat ikut polisi kedai. Tanya senior apa yang warranty cover dan tak cover.</li>
+<li>Jangan janji benda yang kau tak pasti (tempoh warranty, harga, trade-in bateri lama).</li>
+<li>Jangan paksa tukar kalau bateri masih elok. Pelanggan jujur akan datang balik.</li>
+</ul>
+</details>
+</section>
+
+<section id="p5" class="hide">
+<div class="sn">
+<button id="lb1" class="on">Kuiz</button><button id="lb2">Kad</button><button id="lb3">Ringkas</button>
+<button id="lb4">Sajak</button><button id="lb5">Latih</button><button id="lb6">Log</button>
+</div>
+<div id="ls1"><div class="box"><div id="qz"></div></div></div>
+<div id="ls2" class="hide"><div class="box"><div id="fc"></div></div></div>
+<div id="ls3" class="hide tip">
+<div class="box"><b>CABUT / PASANG</b><br>Cabut: negatif (-) dulu. Pasang: positif (+) dulu, negatif last.</div>
+<div class="box"><b>JUMPER</b><br>Merah ke + mati, merah ke + penderma, hitam ke - penderma, hitam ke besi kosong. Cabut terbalik: last pasang, first cabut.</div>
+<div class="box"><b>VOLTAN</b>
+<table><tr><td>12.6V+</td><td>Penuh</td></tr><tr><td>12.4V</td><td>75%</td></tr><tr><td>12.2V</td><td>50%</td></tr><tr><td>12.0V</td><td>25%</td></tr><tr><td>bawah 11.8V</td><td>Hampir kosong</td></tr><tr><td>Start jatuh bawah 9.6V</td><td>Bateri lemah</td></tr><tr><td>13.3V - bawah 15.0V</td><td>Alternator lulus (Duoyi)</td></tr><tr><td>13.6V - 15.0V</td><td>Alternator ikut handbook hub</td></tr></table></div>
+<div class="box"><b>KOD SAIZ</b><br>46B24L: 46 kuat, B saiz badan, 24 panjang cm, L positif kiri.<br>NS40 = 38B18 / 19 / 20. NS60 = 46B24 / 55B24.</div>
+<div class="box"><b>TAK BOLEH START</b><br>Klik laju + lampu malap = bateri.<br>Satu klik + lampu terang = starter.</div>
+<div class="box"><b>ARUS BOCOR</b><br>Normal 0.02 - 0.05A. Lebih 0.1A = bocor.</div>
+</div>
+<div id="ls4" class="hide"><div class="box">
+<div>Cabut negatif dulu, pasang positif dulu.</div><hr class="dots">
+<div>Hitam last pasang, hitam first cabut.</div><hr class="dots">
+<div>Merah jumpa merah, hitam jumpa besi.</div><hr class="dots">
+<div>12.6 elok, 12.2 separuh, bawah 11.8 dah roboh.</div><hr class="dots">
+<div>Klik laju lampu malap: bateri. Klik satu lampu terang: starter.</div><hr class="dots">
+<div>13.3 hingga 15.0, alternator lulus.</div><hr class="dots">
+<div>Naik taraf boleh, turun taraf jangan.</div><hr class="dots">
+<div>Enjin mati ukur bateri, enjin hidup ukur alternator.</div><hr class="dots">
+<div>Label hadap kau, L kiri, R kanan.</div><hr class="dots">
+<div>Cas perlahan, sepuluh peratus daripada Ah.</div>
+</div></div>
+<div id="ls5" class="hide"><div class="box"><div id="ln"></div></div></div>
+<div id="ls6" class="hide">
+<div class="box">
+<div>CATAT BATERI YANG KAU PASANG</div>
+<div class="f"><input id="lg1" placeholder="No. plat"><input id="lg2" placeholder="Kereta (cth Accord 2007)"><input id="lg3" placeholder="Kod bateri"><input id="lg4" placeholder="Tarikh"><input id="lg5" placeholder="Volt bateri (cth 12.6)"><input id="lg6" placeholder="Volt alternator (cth 13.8)"></div>
+<button id="lgb" style="margin-top:8px;width:100%">Simpan</button>
+<div class="dim" style="margin-top:6px">Tersimpan dalam phone kau sahaja. Elok eksport sebagai salinan.</div>
+<div class="row2"><button id="lgx1">Eksport</button><button id="lgx2">Import</button></div>
+<textarea id="lgt" placeholder="Eksport: teks keluar di sini, salin dan simpan. Import: tampal teks, tekan Import."></textarea>
+<div id="lgm" class="dim"></div>
+</div>
+<div id="lgl"></div>
+</div>
+</section>
+
+<section id="p6" class="hide">
+<div class="sn4"><button id="ab6" class="on">Duoyi</button><button id="ab5">Voltan</button><button id="ab9">Upgrade</button><button id="ab8">Waranti</button><button id="ab1">Mesej</button><button id="ab7">Langkah</button><button id="ab2">Tak start</button><button id="ab10">SOP</button><button id="ab3">Tarikh</button><button id="ab4">Gambar</button></div>
+<div id="as1" class="hide"><div class="box">
+<div>MESEJ UNTUK PELANGGAN</div>
+<div class="f"><input id="m1" placeholder="Kereta (cth Accord 2007)"><input id="m2" placeholder="Kod bateri"><input id="m3" placeholder="Volt bateri"><input id="m4" placeholder="Volt alternator"></div>
+<div class="sn4" style="margin-top:8px"><button id="mt1">Kena tukar</button><button id="mt2">Alternator lemah</button><button id="mt3">Cas dulu</button><button id="mt4">Siap pasang</button></div>
+<textarea id="mo" placeholder="Pilih jenis mesej di atas..."></textarea>
+<div class="row2"><button id="mc">Pilih semua</button><a id="mw" class="lnk" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></div>
+<div id="as5" class="hide"><div class="box">
+<div>SEMAK BATERI DAN ALTERNATOR</div>
+<div class="dim">Isi bacaan alat. App terus bagi keputusan dan cadangan bateri.</div>
+<div class="f"><input id="sk1" placeholder="Kereta (cth Accord 2007)"><input id="sk2" placeholder="Volt bateri (enjin mati)" inputmode="decimal"><input id="sk3" placeholder="Volt alternator (enjin hidup)" inputmode="decimal"><input id="sk4" placeholder="Volt masa start (pilihan)" inputmode="decimal"></div>
+<div class="dim" style="margin-top:8px">Jenis bateri sekarang:</div>
+<div class="row2"><button id="sjMF" class="on">Biasa / MF</button><button id="sjEFB">EFB</button><button id="sjAGM">AGM</button></div>
+<button id="skb" style="margin-top:10px;width:100%">Semak</button>
+<div id="sko" style="margin-top:12px"></div>
+</div></div>
+<div id="as6"><div class="box">
+<div>RINGKASAN BACAAN DUOYI</div>
+<div class="dim">Isi nombor dari skrin alat. Kosongkan yang tak ada.</div>
+<input id="dy0" placeholder="Kereta (cth Accord 2007)" style="margin-top:8px">
+<div style="margin-top:10px"><b>TEST CAS (ALTERNATOR)</b></div>
+<div class="f"><input id="dy1" placeholder="MAX (V)" inputmode="decimal"><input id="dy2" placeholder="MIN (V)" inputmode="decimal"></div>
+<div style="margin-top:10px"><b>TEST BATERI</b></div>
+<div class="f"><input id="dy3" placeholder="Volt (V)" inputmode="decimal"><input id="dy4" placeholder="CCA alat" inputmode="decimal"><input id="dy5" placeholder="CCA label bateri" inputmode="decimal"><input id="dy6" placeholder="SOC %" inputmode="decimal"><input id="dy7" placeholder="SOH %" inputmode="decimal"><input id="dy8" placeholder="Rintangan (mΩ)" inputmode="decimal"></div>
+<button id="dyb" style="margin-top:10px;width:100%">Beri ringkasan</button>
+<div id="dyo" style="margin-top:12px"></div>
+</div></div>
+<div id="as7" class="hide">
+<div class="row2" style="margin-top:0;margin-bottom:12px"><button id="prb1" class="on">Carta alir</button><button id="prb2">Senarai</button></div>
+<div id="prf">
+<svg class="viz" style="width:100%" viewBox="0 0 360 720" role="img" aria-label="Carta alir pasang bateri">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="k" d="M0 0L8 4L0 8z"/></marker></defs>
+<g class="l" marker-end="url(#ar)"><line x1="180" y1="34" x2="180" y2="52"/><line x1="180" y1="92" x2="180" y2="108"/><line x1="180" y1="148" x2="180" y2="168"/><line x1="180" y1="238" x2="180" y2="258"/><line x1="180" y1="328" x2="180" y2="348"/><line x1="180" y1="388" x2="180" y2="404"/><line x1="180" y1="444" x2="180" y2="460"/><line x1="180" y1="500" x2="180" y2="516"/><line x1="180" y1="556" x2="180" y2="572"/><line x1="180" y1="612" x2="180" y2="628"/><line x1="180" y1="668" x2="180" y2="684"/><line x1="240" y1="203" x2="262" y2="203"/><line x1="240" y1="293" x2="262" y2="293"/><line x1="120" y1="293" x2="98" y2="293"/></g>
+<rect class="f" x="90" y="6" width="180" height="28" rx="14"/><rect class="f" x="90" y="52" width="180" height="40"/><rect class="f" x="90" y="108" width="180" height="40"/>
+<polygon class="f" points="180,168 240,203 180,238 120,203"/><polygon class="f" points="180,258 240,293 180,328 120,293"/>
+<rect class="f" x="262" y="171" width="94" height="64"/><rect class="f" x="262" y="261" width="94" height="64"/><rect class="f" x="4" y="261" width="94" height="64"/>
+<rect class="f" x="90" y="348" width="180" height="40"/><rect class="f" x="90" y="404" width="180" height="40"/><rect class="f" x="90" y="460" width="180" height="40"/><rect class="f" x="90" y="516" width="180" height="40"/><rect class="f" x="90" y="572" width="180" height="40"/><rect class="f" x="90" y="628" width="180" height="40"/><rect class="f" x="90" y="684" width="180" height="28" rx="14"/>
+<g text-anchor="middle" font-size="16">
+<text x="180" y="25">PELANGGAN DATANG</text>
+<text x="180" y="68">Check bateri</text><text x="180" y="84" font-size="14">tengok, voltan, Duoyi</text>
+<text x="180" y="124">Check alternator</text><text x="180" y="140" font-size="14">test cas, catat MAX MIN</text>
+<text x="180" y="200">Alternator</text><text x="180" y="216">lulus?</text>
+<text x="180" y="290">Bateri OK?</text><text x="180" y="306" font-size="13">SOH 80% ke atas</text>
+<text x="188" y="252" text-anchor="start" font-size="14">Ya</text><text x="188" y="342" text-anchor="start" font-size="14">Lemah</text>
+<text x="309" y="187" font-size="14">TIDAK:</text><text x="309" y="201" font-size="14">check alternator</text><text x="309" y="215" font-size="14">dulu. Jangan</text><text x="309" y="229" font-size="14">tukar bateri je</text>
+<text x="309" y="277" font-size="14">OK:</text><text x="309" y="291" font-size="14">tak perlu tukar.</text><text x="309" y="305" font-size="14">Terang dengan</text><text x="309" y="319" font-size="14">jujur.</text>
+<text x="51" y="277" font-size="14">SEPARUH:</text><text x="51" y="291" font-size="14">cas dulu,</text><text x="51" y="305" font-size="14">test semula,</text><text x="51" y="319" font-size="14">ulang</text>
+<text x="180" y="364">Terang kepada pelanggan</text><text x="180" y="380" font-size="14">tunjuk bacaan, minta OK</text>
+<text x="180" y="420">Pilih bateri</text><text x="180" y="436" font-size="14">kod, L/R, jenis sama</text>
+<text x="180" y="476">Cabut bateri lama</text><text x="180" y="492" font-size="14">negatif dulu, lepas tu +</text>
+<text x="180" y="532">Pasang bateri baru</text><text x="180" y="548" font-size="14">positif dulu, negatif last</text>
+<text x="180" y="588">Test selepas pasang</text><text x="180" y="604" font-size="14">cas, bateri, lampu amaran</text>
+<text x="180" y="644">Bagitahu pelanggan</text><text x="180" y="660" font-size="14">warranty, simpan Log</text>
+<text x="180" y="703">SELESAI</text>
+</g>
+</svg>
+<div class="dim" style="margin-top:8px">Kotak = langkah. Berlian = keputusan. Tekan Senarai kalau nak checklist penuh yang boleh ditanda.</div>
+</div>
+<div id="prl" class="hide">
+<div class="box"><div>LANGKAH PASANG BATERI</div><div class="dim">Dari check sampai siap, ikut urutan. Tekan untuk tanda bila dah buat.</div><div id="prc" class="car" style="margin-top:6px"></div><button id="prr" style="margin-top:8px;width:100%">Mula semula</button></div>
+<div id="pr"></div>
+</div>
+</div>
+<div id="as8" class="hide tip">
+<div class="box"><div>WARANTI BATERI</div><div class="dim">Ikut poster warranty kat kedai. Pilih jenama, jenis dan enjin.</div>
+<div class="sn4" id="wb" style="margin-top:8px"></div>
+<div class="row2" id="wt"></div>
+<div class="row2"><button id="wp">Petrol</button><button id="wd">Diesel</button></div>
+<div id="wo" style="margin-top:10px"></div></div>
+<div class="box"><b>JADUAL PENUH</b><table id="wtbl"></table></div>
+<div class="box dim">Nota pada poster: tuntutan warranty perlu 1-3 hari bekerja untuk bateri diperiksa. Kalau bateri elok, pelanggan akan dihubungi untuk ambil balik. Bateri yang sudah dicas mesti dituntut dalam 7 hari, kalau tak dituntut bateri akan dilupuskan. Baca penuh pada poster kerana sebahagian ayat tak jelas dalam gambar.</div>
+</div>
+<div id="as9" class="hide"><div class="box">
+<div>SARANAN NAIK TARAF BATERI</div>
+<div class="dim">Taip kereta, pilih jenis bateri sekarang dan keadaan pelanggan.</div>
+<input id="up1" placeholder="Kereta (cth Myvi, Accord 2007)" style="margin-top:8px">
+<div class="row2"><button id="upp">Petrol</button><button id="upd">Diesel</button></div>
+<details class="box" style="margin-top:10px"><summary>Pilihan tambahan</summary>
+<div class="dim">Jenis bateri sekarang:</div>
+<div class="sn4" id="upj"></div>
+<div class="dim">Keadaan pelanggan (tekan yang sesuai):</div>
+<div id="upc"></div>
+</details>
+<button id="upb" style="margin-top:10px;width:100%">Cadang naik taraf</button>
+<div id="upo" style="margin-top:12px"></div>
+</div></div>
+<div id="as10" class="hide"><div id="sop"></div></div>
+<div id="as2" class="hide"><div class="box"><div id="ts"></div></div></div>
+<div id="as3" class="hide"><div class="box">
+<div>UMUR BATERI DARIPADA PELEKAT TARIKH</div>
+<div class="dim">Pelekat tarikh biasanya ada baris tahun dan baris bulan. Bulatan yang ditebuk atau ditanda ialah tarikh. Cara tandaan boleh beza ikut jenama, tanya supplier kalau tak pasti.</div>
+<div class="f"><input id="d1" placeholder="Bulan (1-12)" inputmode="numeric"><input id="d2" placeholder="Tahun (cth 2026)" inputmode="numeric"></div>
+<button id="db" style="margin-top:8px;width:100%">Kira umur</button>
+<div id="do2" style="margin-top:8px"></div>
+</div></div>
+<div id="as4" class="hide"><div class="box">
+<div><b>URUTAN JUMPER</b></div>
+<svg class="viz" style="width:100%" viewBox="0 0 360 130" role="img" aria-label="Urutan jumper">
+<path class="l" stroke-dasharray="6 4" d="M40 34V28H240V34"/><path class="l" style="stroke-width:4" d="M320 34V14H205"/>
+<rect class="f" x="150" y="4" width="55" height="20"/><text x="177" y="20" text-anchor="middle" font-size="16">BESI</text>
+<rect class="f" x="10" y="50" width="140" height="70"/><rect class="f" x="210" y="50" width="140" height="70"/>
+<text x="80" y="108" text-anchor="middle" font-size="20">KERETA MATI</text><text x="280" y="108" text-anchor="middle" font-size="20">PENDERMA</text>
+<circle class="k" cx="40" cy="44" r="10"/><circle class="f" cx="120" cy="44" r="10"/><circle class="k" cx="240" cy="44" r="10"/><circle class="f" cx="320" cy="44" r="10"/>
+<g font-size="18" text-anchor="middle"><text x="40" y="50" style="fill:var(--bg)">+</text><text x="120" y="50">-</text><text x="240" y="50" style="fill:var(--bg)">+</text><text x="320" y="50">-</text></g>
+<g font-size="18" text-anchor="middle"><circle class="f" cx="40" cy="72" r="10"/><text x="40" y="78">1</text><circle class="f" cx="240" cy="72" r="10"/><text x="240" y="78">2</text><circle class="f" cx="320" cy="72" r="10"/><text x="320" y="78">3</text><circle class="f" cx="135" cy="14" r="10"/><text x="135" y="20">4</text></g>
+</svg>
+<div class="dim">Garisan putus = kabel MERAH. Garisan tebal = kabel HITAM.<br>1 merah ke + kereta mati. 2 merah ke + penderma. 3 hitam ke - penderma. 4 hitam ke BESI kosong kat enjin kereta mati. Cabut terbalik.</div>
+<hr class="dots">
+<div><b>CABUT DAN PASANG BATERI</b></div>
+<svg class="viz" style="width:100%" viewBox="0 0 360 130" role="img" aria-label="Urutan cabut dan pasang">
+<text x="90" y="20" text-anchor="middle" font-size="22">CABUT</text><text x="270" y="20" text-anchor="middle" font-size="22">PASANG</text>
+<rect class="f" x="10" y="46" width="160" height="74"/><rect class="f" x="190" y="46" width="160" height="74"/>
+<circle class="f" cx="42" cy="40" r="11"/><circle class="k" cx="138" cy="40" r="11"/><circle class="k" cx="222" cy="40" r="11"/><circle class="f" cx="318" cy="40" r="11"/>
+<g font-size="20" text-anchor="middle"><text x="42" y="47">-</text><text x="138" y="47" style="fill:var(--bg)">+</text><text x="222" y="47" style="fill:var(--bg)">+</text><text x="318" y="47">-</text></g>
+<g font-size="20" text-anchor="middle"><circle class="f" cx="42" cy="84" r="12"/><text x="42" y="91">1</text><circle class="f" cx="138" cy="84" r="12"/><text x="138" y="91">2</text><circle class="f" cx="222" cy="84" r="12"/><text x="222" y="91">1</text><circle class="f" cx="318" cy="84" r="12"/><text x="318" y="91">2</text></g>
+</svg>
+<div class="dim">CABUT: 1 negatif (-), 2 positif (+). PASANG: 1 positif (+), 2 negatif (-).</div>
+</div></div>
+</section>
+<b style="color:var(--ink)">NOTA:</b> ni panduan. Kod boleh beza ikut tahun/varian. Sebelum jual, SEMAK kod atas bateri lama dan kedudukan terminal (+/-). Kereta ada start-stop atau Euro biasanya guna EFB/AGM, jangan ganti dengan bateri biasa.
+</div>
+</div>
+
+<script>
+var RAW = [
+"Perodua|Myvi (tanpa Eco Idle)|Semua tahun|NS40ZL|46B20L|Ikut Ooisay (B19L)",
+"Perodua|Myvi (Eco Idle)|Eco Idle|M42L|60B20L|Ikut Ooisay. EFB, jangan ganti bateri biasa",
+"Perodua|Myvi 2022 (Eco Idle)|2022+|M42R|60B20R|Ikut Ooisay. EFB, terminal + sebelah R",
+"Perodua|Axia (tanpa Eco Idle)|Semua tahun|NS40ZL|40B19L|Ikut Ooisay (B19L). Axia 2023 Eco Idle belum disemak",
+"Perodua|Bezza|2016+|NS40ZL|55B24L|",
+"Perodua|Viva|2007-2014|NS40ZL|36B20L|",
+"Perodua|Kancil|1994-2009|NS40ZL||",
+"Perodua|Kelisa|2001-2007|NS40ZL||",
+"Perodua|Kenari|2000-2009|NS40ZL||",
+"Perodua|Alza|2009+|NS60L|55B24L|",
+"Perodua|Aruz|2019+|NS60L|55D23L|",
+"Perodua|Ativa|2021+|NS40ZL|55B24L|Kena confirm varian",
+"Proton|Saga BLM/FL/FLX|2008-2016|NS60L|55B24L|",
+"Proton|Saga|2016+|NS60L|55B24L|",
+"Proton|Persona|2007+|NS60L|55B24L|",
+"Proton|Iriz|2014+|NS60L|NS40ZL|Kena confirm varian",
+"Proton|Wira|1993-2009|NS60L||",
+"Proton|Waja|2000-2011|NS60L|55D23L|",
+"Proton|Satria Neo|2006-2015|NS60L||",
+"Proton|Savvy|2005-2011|NS60L||",
+"Proton|Exora|2009+|55D23L|NS60L|",
+"Proton|Preve / Suprima S|2012-2020|55D23L|NS60L|",
+"Proton|Perdana|2013+|75D23L||",
+"Proton|X50|2020+|55D23L|DIN55|Ada varian start-stop (EFB)",
+"Proton|X70|2018+|75D23L|DIN66|",
+"Honda|City|2003-2013|NS60L|55B24L|",
+"Honda|City|2014+|55D23L||",
+"Honda|Jazz / Fit|2008-2020|55D23L|NS60L|",
+"Honda|Civic|2006-2015|55D23L||",
+"Honda|Civic|2016+|75D23L|DIN66|Ada varian EFB",
+"Honda|Accord|2007|NS60L|55B24L|Dipasang NS60LS (55B24LS), bateri lama pun 50B24LS. Belum disahkan Ooisay",
+"Honda|Accord|2008+|75D23L|DIN66|",
+"Honda|CR-V|2007+|75D23L||",
+"Honda|HR-V|2015+|55D23L||",
+"Honda|BR-V|2017+|55D23L||",
+"Toyota|Vios|2003-2013|NS60L|55B24L|",
+"Toyota|Vios|2013-2021|NS60L|55B24L|Ikut Ooisay (B24L). Vios 2022+ belum disemak",
+"Toyota|Yaris|2006+|55D23L|NS60L|",
+"Toyota|Corolla Altis|2008+|55D23L|NS60L|",
+"Toyota|Camry|2006+|75D23L||",
+"Toyota|Avanza|2004+|NS60L|55B24L|",
+"Toyota|Rush|2018+|NS60L|55D23L|",
+"Toyota|Innova|2005+|NS70|75D26L|",
+"Toyota|Hilux|2005+|N70|NS70|Diesel, ikut bateri lama",
+"Toyota|Fortuner|2005+|N70|NS70|Diesel, ikut bateri lama",
+"Toyota|Hiace|2005+|N70||",
+"Nissan|Almera|2012+|NS60L|55B24L|",
+"Nissan|Grand Livina|2007+|NS60L||",
+"Nissan|Sylphy|2013+|75D23L|55D23L|",
+"Nissan|X-Trail|2008+|75D23L||",
+"Nissan|Serena|2010+|75D23L||",
+"Nissan|Navara|2007+|N70||",
+"Mazda|Mazda 2|2008+|55B24L|NS60L|",
+"Mazda|Mazda 3|2009+|75D23L|55D23L|Varian i-stop guna AGM",
+"Mazda|CX-5|2012+|75D23L||",
+"Mazda|BT-50|2007+|N70||",
+"Mitsubishi|Lancer|2002-2016|55B24L|NS60L|",
+"Mitsubishi|ASX|2010+|55D23L||",
+"Mitsubishi|Outlander|2007+|75D23L||",
+"Mitsubishi|Triton|2006+|N70|NS70|",
+"Mitsubishi|Pajero Sport|2010+|N70||",
+"Isuzu|D-Max|2005+|N70|NS70|",
+"Ford|Ranger|2006+|N70||",
+"Hyundai|Elantra|2007+|55D23L||",
+"Hyundai|Tucson|2010+|75D23L||",
+"Kia|Picanto|2008+|NS40ZL||",
+"Kia|Cerato|2009+|55D23L||",
+"Kia|Sportage|2010+|75D23L||",
+"Suzuki|Swift|2005+|NS40ZL|55B24L|",
+"Suzuki|Jimny|1998+|NS40ZL||",
+"BMW|3 Series|2005+|DIN70|DIN80|AGM/EFB, selalunya kena register bateri",
+"Mercedes|C-Class|2007+|DIN70|DIN80|AGM/EFB, selalunya kena register bateri",
+"Volkswagen|Golf|2009+|DIN60|DIN70|EFB/AGM, semak bateri lama"
+];
+var INFO = {"NS40ZL":"saiz kecil (~35Ah)","38B20L":"saiz kecil (~35Ah)","36B20L":"saiz kecil (~35Ah)","NS60L":"saiz sederhana (~45Ah)","55B24L":"saiz sederhana (~45Ah)","55D23L":"sederhana-besar (~60Ah)","75D23L":"besar (~65Ah)","NS70":"besar (~65-70Ah)","75D26L":"besar (~70Ah)","N70":"besar 70Ah+, pickup/diesel","M42L":"EFB kecil (~40Ah), kereta Eco Idle","M42R":"EFB kecil (~40Ah), kereta Eco Idle"};
+
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var stock = ls("bh_stock",{});
+var custom = ls("bh_custom",[]);
+var DB = [];
+function build(){
+  DB = RAW.map(function(l){var p=l.split("|");return {mk:p[0],md:p[1],yr:p[2],code:p[3],alt:p[4],note:p[5]}}).concat(custom);
+}
+build();
+
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function norm(s){return (s||"").toUpperCase().replace(/[\s\-]/g,"")}
+function anyStock(){for(var k in stock)if(stock[k])return true;return false}
+
+function card(c,np){
+  var b=el("div","box");
+  var r=el("div","row");
+  var l=el("div");
+  l.appendChild(el("div","car",c.mk+" "+c.md));
+  l.appendChild(el("div","dim","Tahun: "+(c.yr||"-")));
+  r.appendChild(l);
+  r.appendChild(el("div","code",c.code));
+  b.appendChild(r);
+  if(INFO[c.code])b.appendChild(el("div","dim","Jenis: "+INFO[c.code]+" (anggaran)"));
+  if(c.alt)b.appendChild(el("div",null,"Alternatif: "+c.alt));
+  if(c.note)b.appendChild(el("div","dim","! "+c.note));
+  if(anyStock()){
+    var ok=!!stock[c.code];
+    var altOk=c.alt&&stock[c.alt];
+    var t=el("span","tag "+(ok?"ok":"bad"),ok?"ADA STOK":(altOk?"ADA ALTERNATIF: "+c.alt:"TIADA STOK"));
+    if(!ok&&altOk)t.className="tag ok";
+    b.appendChild(t);
+  } else {
+    b.appendChild(el("span","tag dim","stok belum diset (tab Stok kedai)"));
+  }
+  if(!np){var pr=pall(c.code,c.alt);if(pr.length)b.appendChild(priceBox(pr))}
+  return b;
+}
+
+function s1(){
+  var q=$("q1").value.toLowerCase().trim(),out=$("r1");
+  out.textContent="";
+  if(!q){out.appendChild(el("div","dim","Taip nama kereta kat atas ^"));return}
+  var tk=q.split(/\s+/);
+  var m=DB.filter(function(c){var h=(c.mk+" "+c.md+" "+c.yr).toLowerCase();return tk.every(function(t){return h.indexOf(t)>-1})});
+  if(!m.length){codeSearch(q,out);return}
+  m.slice(0,15).forEach(function(c){out.appendChild(card(c))});
+}
+
+function s2(){
+  var q=norm($("q2").value),out=$("r2");
+  out.textContent="";
+  if(!q){out.appendChild(el("div","dim","Taip kod bateri ^"));return}
+  var m=DB.filter(function(c){return norm(c.code).indexOf(q)>-1||norm(c.alt).indexOf(q)>-1});
+  var prc=PL.filter(function(r){return pm(nk(r.c+r.a),q)});
+  if(prc.length){var pb=el("div","box");pb.appendChild(priceBox(prc));out.appendChild(pb)}
+  if(!m.length){if(!prc.length)out.appendChild(el("div","box","Tiada kereta atau harga untuk kod tu dalam senarai."));return}
+  out.appendChild(el("div","dim",m.length+" kereta jumpa"));
+  m.slice(0,40).forEach(function(c){out.appendChild(card(c,true))});
+}
+
+function s3(){
+  var g=$("g3");g.textContent="";
+  var cnt={};
+  DB.forEach(function(c){cnt[c.code]=(cnt[c.code]||0)+1});
+  Object.keys(cnt).sort().forEach(function(k){
+    var b=el("button",stock[k]?"on":null,k);
+    var s=el("small",null,stock[k]?"ADA":"tiada");
+    b.appendChild(s);
+    b.onclick=function(){stock[k]=!stock[k];sv("bh_stock",stock);s3();s1();s2()};
+    g.appendChild(b);
+  });
+}
+
+function tab(n){
+  for(var i=1;i<=6;i++){$("p"+i).className=i===n?"":"hide";$("t"+i).className=i===n?"on":""}
+}
+$("t1").onclick=function(){tab(1)};
+$("t2").onclick=function(){tab(2)};
+$("t3").onclick=function(){tab(3)};
+$("t4").onclick=function(){tab(4)};
+$("t5").onclick=function(){tab(5)};
+$("t6").onclick=function(){tab(6)};
+$("q1").oninput=s1;$("q2").oninput=s2;
+
+$("ab").onclick=function(){
+  var mk=$("a1").value.trim(),md=$("a2").value.trim(),yr=$("a3").value.trim(),cd=$("a4").value.trim().toUpperCase();
+  if(!mk||!md||!cd){$("am").textContent="Isi jenama, model dan kod bateri.";return}
+  custom.push({mk:mk,md:md,yr:yr,code:cd,alt:"",note:"Tambah sendiri"});
+  sv("bh_custom",custom);build();
+  $("a1").value=$("a2").value=$("a3").value=$("a4").value="";
+  $("am").textContent="Siap simpan: "+mk+" "+md+" -> "+cd;
+  s3();s1();s2();
+};
+function dec(){
+  var v=($("dc").value||"").toUpperCase().replace(/[\s\-]/g,""),o=$("do");
+  o.textContent="";
+  if(!v)return;
+  var L=[],m;
+  if((m=v.match(/^(\d{2,3})?([A-H])(\d{2})([LR])?(ST|S)?$/))){
+    if(m[1])L.push(m[1]+" = kapasiti (angka besar, lebih kuat)");
+    L.push(m[2]+" = kumpulan saiz (lebar x tinggi)");
+    L.push(m[3]+" = panjang lebih kurang "+m[3]+" cm");
+    L.push(m[4]?(m[4]==="L"?"L = positif kiri":"R = positif kanan"):"Tiada L / R: biasanya positif kanan (R). Semak bateri lama");
+    if(m[5])L.push(m[5]==="S"?"S = kepala terminal standard (lebih besar)":m[5]+" = tak jumpa dalam sumber (nota kau: kepala kecil). Semak dengan senior");
+  } else if((m=v.match(/^NS(\d{2,3})(Z)?([LR])?(S|ST)?$/))){
+    L.push("NS = New Series, nama sistem lama Jepun. Setara dengan kod JIS");
+    var eq={"40":"38B18 / 38B19 / 38B20 / 40B19 / 50B19","60":"46B24 / 55B24 / 60B24 / 65B24 (Ooisay)","70":"75D26 / 95D26 (senarai harga hub)"};
+    L.push(eq[m[1]]?"Setara: "+eq[m[1]]:"Lihat jadual saiz di atas");
+    if(m[2])L.push("Z = varian. Guna kod penuh bateri lama");
+    if(m[3])L.push(m[3]==="L"?"L = positif kiri":"R = positif kanan");
+    if(m[4])L.push(m[4]==="S"?"S = kepala terminal standard (lebih besar)":m[4]+" = tak jumpa dalam sumber (nota kau: kepala kecil). Semak dengan senior");
+  } else {
+    L.push("Kod tak dikenali. Cuba contoh: 46B24L, NS60L, 55D23R");
+  }
+  L.forEach(function(t){o.appendChild(el("div",null,t))});
+}
+var QZ=[
+['Cabut bateri, terminal mana dulu?','Negatif (-) dulu','Positif (+) dulu','Dua-dua serentak','Mana-mana pun boleh','Negatif sambung ke badan kereta. Cabut dulu supaya spanar tak spark.'],
+['Masa PASANG bateri, mana dulu?','Positif (+) dulu, negatif last','Negatif (-) dulu','Dua-dua serentak','Mana-mana pun boleh','Positif dulu, negatif last supaya tak spark.'],
+['Kod 46B24L, huruf L maksud?','Positif kiri','Positif kanan','Terminal kecil','Bateri kering','L = positif kiri, R = positif kanan.'],
+['Nombor 24 dalam 46B24L maksud?','Panjang lebih kurang 24 cm','Voltan 24V','Kapasiti 24Ah','Tahun buatan','Dua nombor selepas huruf saiz = panjang dalam cm.'],
+['Voltan bateri penuh (enjin mati)?','12.6V ke atas','11.8V','14.4V','10.5V','Bawah 11.8V hampir kosong.'],
+['Alternator lulus ikut alat Duoyi?','13.3V hingga bawah 15.0V','Bawah 12V','Tepat 12.6V','15V ke atas','MIN mesti 13.3V ke atas, MAX bawah 15.0V.'],
+['Klik-klik laju, lampu dashboard malap. Masalah?','Bateri lemah','Starter rosak','Alternator terbakar','Minyak habis','Bateri kurang kuasa. Jumper atau cas.'],
+['Satu klik kuat, lampu dashboard kekal terang. Masalah?','Starter / solenoid','Bateri kosong','Terminal karat','Enjin panas','Bateri OK. Suspek starter atau sambungannya.'],
+['Jumper: kabel hitam hujung terakhir pergi mana?','Besi kosong kat enjin kereta mati','Terminal - bateri mati','Terminal + bateri mati','Dalam kereta','Jauh dari bateri supaya percikan tak kena gas bateri.'],
+['Cabut kabel jumper, mula dari mana?','Hitam dari besi','Merah dari kereta mati','Merah dari penderma','Mana-mana','Cabut terbalik daripada urutan pasang.'],
+['Myvi Eco Idle guna bateri jenis apa?','EFB (M42)','Konvensional biasa','Bateri motor','Tak perlu bateri','Kereta start-stop perlu EFB atau AGM, jangan turun taraf.'],
+['Arus bocor normal?','0.02A - 0.05A','1A','5A','10A','Lebih 0.1A = ada benda makan bateri.'],
+['Cas bateri 45Ah, arus kira-kira?','4 - 5A (10% daripada Ah)','20A','45A','0.1A','Cas perlahan lagi bagus untuk bateri.'],
+['NS60 setara dengan?','46B24 / 55B24','38B19','75D26','N100','Ikut senarai Ooisay B24 (NS60).'],
+['Ikut handbook hub, bateri penuh bila voltan?','Lebih 12.6V','Lebih 11V','Bawah 10.0V','Tepat 13.6V','Bateri penuh lebih 12.6V. Bawah tu kurang charge.'],
+['Load tester: bateri biasanya rosak bila voltan bawah beban?','Bawah 10.0V','Lebih 12.6V','Lebih 13.0V','Tepat 12.0V','Bawah 10.0V di bawah beban = biasanya bateri rosak.'],
+['Alternator minima charging ikut handbook hub?','13.6V','12.6V','11.0V','10.0V','Minima 13.6V, maksima 14.8V hingga 15.0V.'],
+['Tester digital (Duoyi) boleh sahkan bateri rosak?','Tak boleh, guna load tester dan hydrometer','Boleh, 100% tepat','Boleh kalau SOH 100%','Boleh kalau CCA tinggi','Ikut handbook: tester digital untuk check charging dan voltan sahaja.'],
+['Hydrometer 1.26 - 1.30 maksud?','Full charge','Tak ada charge','Tak cukup charge','Bateri rosak','1.10-1.16 tak ada charge, 1.18-1.24 tak cukup, 1.26-1.30 full.'],
+['Claim waranti: langkah pertama?','Semak bukti beli, tempoh waranti dan fizikal bateri','Terus tukar bateri baru','Terus cas bateri','Minta kebenaran manager','Kalau bukti atau tempoh tak ok, claim ditolak.']
+];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sub(n){for(var i=1;i<=6;i++){$('ls'+i).className=i===n?'':'hide';$('lb'+i).className=i===n?'on':''}}
+for(var si=1;si<=6;si++){(function(n){$('lb'+n).onclick=function(){sub(n)}})(si)}
+
+var qo=[],qi=0,qs=0;
+function qzStart(){qo=shuf(QZ);qi=0;qs=0;qzShow()}
+function qzShow(){
+  var c=$('qz');c.textContent='';
+  if(qi>=qo.length){
+    c.appendChild(el('div','car','Skor: '+qs+' / '+qo.length));
+    c.appendChild(el('div','dim',qs>=qo.length*0.8?'Mantap bro!':'Cuba lagi, ulang sampai lulus.'));
+    var r=el('button',null,'Ulang');r.style.marginTop='10px';r.onclick=qzStart;c.appendChild(r);return;
+  }
+  var q=qo[qi],done=false,fb=el('div',null,'');fb.style.marginTop='10px';
+  c.appendChild(el('div','dim','Soalan '+(qi+1)+' / '+qo.length));
+  c.appendChild(el('div','car',q[0]));
+  shuf(q.slice(1,5)).forEach(function(t){
+    var b=el('button','opt',t);
+    b.onclick=function(){
+      if(done)return;done=true;
+      var ok=t===q[1];if(ok)qs++;
+      b.className='opt on';
+      fb.textContent=(ok?'BETUL. ':'SALAH. Jawapan: '+q[1]+'. ')+q[5];
+      var n=el('button',null,qi+1<qo.length?'Soalan seterusnya':'Lihat skor');
+      n.style.marginTop='10px';n.onclick=function(){qi++;qzShow()};c.appendChild(n);
+    };
+    c.appendChild(b);
+  });
+  c.appendChild(fb);
+}
+
+var fi=0,fl=false;
+function fcShow(){
+  var c=$('fc');c.textContent='';var q=QZ[fi];
+  c.appendChild(el('div','dim','Kad '+(fi+1)+' / '+QZ.length+(fl?' (jawapan)':' (soalan)')));
+  var t=el('div','car',fl?q[1]+'. '+q[5]:q[0]);t.style.margin='10px 0';c.appendChild(t);
+  var r=el('div','row2');
+  var a=el('button',null,'Sebelum'),b=el('button',null,'Balik kad'),d=el('button',null,'Seterusnya');
+  a.onclick=function(){fi=(fi+QZ.length-1)%QZ.length;fl=false;fcShow()};
+  b.onclick=function(){fl=!fl;fcShow()};
+  d.onclick=function(){fi=(fi+1)%QZ.length;fl=false;fcShow()};
+  r.appendChild(a);r.appendChild(b);r.appendChild(d);c.appendChild(r);
+}
+
+var lc=null,lsc=0,ltt=0;
+function lnShow(rev){
+  var c=$('ln');c.textContent='';
+  if(!lc)lc=DB[Math.floor(Math.random()*DB.length)];
+  c.appendChild(el('div','dim','Pelanggan datang. Skor: '+lsc+' / '+ltt));
+  c.appendChild(el('div','car',lc.mk+' '+lc.md+' ('+(lc.yr||'-')+')'));
+  c.appendChild(el('div','dim','Apa kod bateri dia? Teka dulu.'));
+  if(!rev){
+    var s=el('button',null,'Tunjuk jawapan');s.style.marginTop='10px';s.onclick=function(){lnShow(true)};c.appendChild(s);return;
+  }
+  var k=el('div','code',lc.code);k.style.marginTop='10px';c.appendChild(k);
+  if(lc.alt)c.appendChild(el('div',null,'Alternatif: '+lc.alt));
+  if(lc.note)c.appendChild(el('div','dim','! '+lc.note));
+  var r=el('div','row2');
+  var y=el('button',null,'Aku tahu'),n=el('button',null,'Tak tahu');
+  y.onclick=function(){lsc++;ltt++;lc=null;lnShow(false)};
+  n.onclick=function(){ltt++;lc=null;lnShow(false)};
+  r.appendChild(y);r.appendChild(n);c.appendChild(r);
+}
+
+var LG=ls('bh_log',[]);
+function pad(n){return n<10?'0'+n:''+n}
+function lgShow(){
+  var c=$('lgl');c.textContent='';
+  if(!LG.length){c.appendChild(el('div','dim','Belum ada rekod.'));return}
+  c.appendChild(el('div','dim',LG.length+' bateri dah dipasang'));
+  LG.slice().reverse().forEach(function(e){
+    var b=el('div','box');
+    b.appendChild(el('div','car',e.car));
+    b.appendChild(el('div',null,'Kod: '+e.code+(e.plate?'   Plat: '+e.plate:'')));
+    if(e.bv||e.av)b.appendChild(el('div',null,'Bateri: '+(e.bv||'-')+'V   Alternator: '+(e.av||'-')+'V'));
+    b.appendChild(el('div','dim',e.date));
+    var x=el('button',null,'Padam');x.style.marginTop='8px';
+    x.onclick=function(){LG=LG.filter(function(z){return z.id!==e.id});sv('bh_log',LG);lgShow()};
+    b.appendChild(x);c.appendChild(b);
+  });
+}
+$('lgb').onclick=function(){
+  var car=$('lg2').value.trim(),code=$('lg3').value.trim().toUpperCase();
+  if(!car||!code)return;
+  var d=new Date(),dt=$('lg4').value.trim()||(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));
+  LG.push({id:Date.now(),plate:$('lg1').value.trim().toUpperCase(),car:car,code:code,date:dt,bv:$('lg5').value.trim(),av:$('lg6').value.trim()});
+  sv('bh_log',LG);
+  $('lg1').value=$('lg2').value=$('lg3').value=$('lg4').value=$('lg5').value=$('lg6').value='';
+  lgShow();
+};
+$('lgx1').onclick=function(){$('lgt').value=JSON.stringify(LG);$('lgt').select();$('lgm').textContent='Salin teks di atas dan simpan (WhatsApp ke diri sendiri atau Notes).'};
+$('lgx2').onclick=function(){
+  try{
+    var a=JSON.parse($('lgt').value);if(!Array.isArray(a))throw 0;
+    var ids={};LG.forEach(function(e){ids[e.id]=1});
+    a.forEach(function(e){if(e&&e.car&&e.code&&!ids[e.id]){LG.push({id:e.id||Date.now()+Math.random(),plate:String(e.plate||''),car:String(e.car),code:String(e.code),date:String(e.date||''),bv:String(e.bv||''),av:String(e.av||'')})}});
+    sv('bh_log',LG);lgShow();$('lgm').textContent='Siap import.';
+  }catch(x){$('lgm').textContent='Format tak betul.'}
+};
+
+function asub(n){for(var i=1;i<=10;i++){$('as'+i).className=i===n?'':'hide';$('ab'+i).className=i===n?'on':''}}
+for(var ai=1;ai<=10;ai++){(function(n){$('ab'+n).onclick=function(){asub(n)}})(ai)}
+
+function msg(t){
+  var c=($('m1').value||'kereta bang').trim(),k=$('m2').value.trim(),bv=$('m3').value.trim(),av=$('m4').value.trim(),s='Salam bang. ';
+  if(t===1)s+='Saya dah test bateri '+c+'. '+(bv?'Bacaan bateri '+bv+'V. ':'')+'Bateri dah lemah, memang kena tukar.'+(k?' Bateri yang sesuai: '+k+'.':'')+' Boleh saya tukarkan sekarang?';
+  if(t===2)s+='Bateri '+c+' masih boleh guna, tapi alternator cas lemah'+(av?' ('+av+'V)':'')+'. Kalau tukar bateri je, nanti habis lagi. Cadang check alternator dulu.';
+  if(t===3)s+='Bateri '+c+' tak rosak, cuma kosong'+(bv?' ('+bv+'V)':'')+'. Kita cas dulu, lepas tu test semula.';
+  if(t===4)s+='Siap pasang bateri'+(k?' '+k:'')+' untuk '+c+'. '+(av?'Alternator '+av+'V. ':'')+'Simpan resit untuk rujukan warranty. Terima kasih bang.';
+  $('mo').value=s;$('mw').href='https://wa.me/?text='+encodeURIComponent(s);
+}
+for(var mi=1;mi<=4;mi++){(function(n){$('mt'+n).onclick=function(){msg(n)}})(mi)}
+$('mc').onclick=function(){$('mo').focus();$('mo').select()};
+
+var TS=[
+['Pusing kunci. Dashboard menyala?',['Ya',1],['Tidak','R:Bateri kosong atau terminal longgar. Ketatkan terminal, ukur voltan, lepas tu jumper atau cas.']],
+['Apa bunyi bila pusing kunci?',['Klik laju-laju','R:Bateri lemah. Jumper atau cas, lepas tu test bateri.'],['Satu klik kuat, lampu terang','R:Starter, solenoid atau sambungan starter. Bateri biasanya OK.'],['Pusing perlahan','R:Bateri lemah atau terminal / kabel karat.'],['Pusing laju elok, tapi tak hidup','R:Bukan bateri. Suspek minyak, api atau sensor.'],['Hidup lepas jumper, mati balik',2]],
+['Enjin hidup, ukur voltan kat bateri. Berapa?',['Bawah 13.3V','R:Alternator cas lemah. Check tali (belt), wayar dan test alternator.'],['13.3V hingga bawah 15.0V','R:Alternator OK. Test kesihatan bateri, mungkin bateri dah lemah.'],['15.0V ke atas','R:Cas berlebihan. Regulator alternator rosak.']]
+];
+function tsShow(n){
+  var c=$('ts');c.textContent='';
+  if(typeof n==='string'){
+    c.appendChild(el('div','dim','Kemungkinan punca:'));
+    var r=el('div','car',n.slice(2));r.style.margin='8px 0';c.appendChild(r);
+    var b=el('button',null,'Mula semula');b.onclick=function(){tsShow(0)};c.appendChild(b);return;
+  }
+  var q=TS[n];
+  c.appendChild(el('div','car',q[0]));
+  q.slice(1).forEach(function(o){
+    var b=el('button','opt',o[0]);b.onclick=function(){tsShow(o[1])};c.appendChild(b);
+  });
+}
+
+$('db').onclick=function(){
+  var m=parseInt($('d1').value,10),y=parseInt($('d2').value,10),o=$('do2');o.textContent='';
+  if(!(m>=1&&m<=12)||!(y>=2000)){o.textContent='Isi bulan (1-12) dan tahun.';return}
+  var d=new Date(),age=(d.getFullYear()-y)*12+(d.getMonth()+1-m),t;
+  if(age<0){o.textContent='Tarikh tu belum sampai.';return}
+  if(age<=3)t='Baru. Ukur voltan, kena 12.6V ke atas.';
+  else if(age<=6)t='Masih elok. Ukur voltan sebelum jual.';
+  else if(age<=12)t='Agak lama dalam stok. Ukur voltan, cas kalau bawah 12.4V.';
+  else t='Lama. Test dan cas dulu, kemudian putuskan boleh jual atau tak. Tanya senior.';
+  o.appendChild(el('div','car','Umur: '+age+' bulan'));o.appendChild(el('div',null,t));
+};
+
+var skj='MF';
+function skJ(n){skj=n;['MF','EFB','AGM'].forEach(function(k){$('sj'+k).className=k===n?'on':''})}
+['MF','EFB','AGM'].forEach(function(k){$('sj'+k).onclick=function(){skJ(k)}});
+function num(id){var v=parseFloat(($(id).value||'').replace(',','.'));return isNaN(v)?null:v}
+function pct(v){return v>=12.6?'penuh':v>=12.4?'sekitar 75%':v>=12.2?'sekitar 50%':v>=12.0?'sekitar 25%':'hampir kosong'}
+function stk(x){if(!anyStock())return '';return stock[x.code]?'  ADA STOK':(x.alt&&stock[x.alt]?'  ADA ALTERNATIF':'  TIADA STOK')}
+$('skb').onclick=function(){
+  var bv=num('sk2'),av=num('sk3'),st=num('sk4'),o=$('sko');o.textContent='';
+  if(bv===null){o.textContent='Isi volt bateri (enjin mati).';return}
+  var as=av===null?0:(av>=15?3:(av>=13.3?1:2));
+  var bs=((st!==null&&st<9.6)||bv<12.2)?3:(bv<12.4?2:1);
+  var v,bad=true,type=0;
+  if(as===3){v='JANGAN PASANG BATERI BARU DULU. Alternator cas berlebihan.'}
+  else if(as===2){v=bs===1?'BATERI OK, TAPI ALTERNATOR LEMAH.':'ALTERNATOR LEMAH DAN BATERI PUN LEMAH.';type=2}
+  else if(bs===1){v=as===1?'SEMUA OK. TAK PERLU TUKAR.':'BATERI OK. ALTERNATOR BELUM DITEST.';bad=false}
+  else if(bs===2){v='BATERI SEPARUH. CAS DULU, TEST SEMULA.';type=3}
+  else{v='BATERI LEMAH. CADANG TUKAR.';type=1}
+  var c=el('div','box');
+  c.appendChild(el('span','tag '+(bad?'bad':'ok'),v));
+  var l1=el('div',null,'Bateri: '+bv+'V ('+pct(bv)+')');l1.style.marginTop='10px';c.appendChild(l1);
+  if(av!==null)c.appendChild(el('div',null,'Alternator: '+av+'V ('+(as===1?'lulus':as===2?'bawah 13.3V, lemah':'15.0V ke atas, terlalu tinggi')+')'));
+  if(st!==null)c.appendChild(el('div',null,'Masa start: '+st+'V ('+(st<9.6?'jatuh bawah 9.6V, lemah':'OK')+')'));
+  if(as===3)c.appendChild(el('div','dim','Regulator alternator mungkin rosak. Baiki dulu sebelum pasang bateri.'));
+  if(as===2)c.appendChild(el('div','dim','Check tali (belt), wayar dan terminal, lepas tu test alternator. Kalau tukar bateri sahaja, nanti habis semula.'));
+  if(as===0)c.appendChild(el('div','dim','Ukur voltan masa enjin hidup untuk tahu alternator OK atau tak.'));
+  if(av!==null&&av>=13.3&&av<13.6)c.appendChild(el('div','dim','Lulus ikut Duoyi (13.3V), tapi bawah minima handbook hub (13.6V). Pantau.'));
+  if(bs>1)c.appendChild(el('div','dim','Handbook hub: tester digital tak boleh sahkan bateri rosak. Sahkan dengan load tester dan hydrometer.'));
+  if(bs===2)c.appendChild(el('div','dim','Cas bateri dulu. Kalau cepat habis semula, tukar.'));
+  var q=$('sk1').value.toLowerCase().trim(),m=[];
+  if(q){var tk=q.split(/\s+/);m=DB.filter(function(x){var h=(x.mk+' '+x.md+' '+x.yr).toLowerCase();return tk.every(function(t){return h.indexOf(t)>-1})}).slice(0,3)}
+  if(bs===3&&as!==3){
+    var h=el('div',null,'CADANGAN BATERI:');h.style.marginTop='10px';c.appendChild(h);
+    if(m.length)m.forEach(function(x){c.appendChild(el('div',null,x.mk+' '+x.md+' ('+(x.yr||'-')+'): '+x.code+(x.alt?' / '+x.alt:'')+stk(x)+(x.note?'  ! '+x.note:'')))});
+    else c.appendChild(el('div','dim','Taip kereta di atas untuk dapat kod bateri.'));
+    c.appendChild(el('div','dim',skj==='AGM'?'Bateri asal AGM. Ganti dengan AGM juga.':(skj==='EFB'?'Bateri asal EFB. Ganti EFB atau naik ke AGM. Jangan guna bateri biasa.':'Boleh ganti MF yang sama. Kalau kereta start-stop atau Eco Idle, mesti EFB.')));
+    var u=el('div','dim','NAIK TARAF: pilih CCA lebih tinggi dalam kod saiz yang sama, terutama kalau banyak guna aircond, audio tambahan atau perjalanan pendek. Jangan pilih saiz lebih panjang daripada tapak.');u.style.marginTop='6px';c.appendChild(u);
+  }
+  var r=el('div','row2');
+  if(type){
+    var b=el('button',null,'Buat mesej');
+    b.onclick=function(){$('m1').value=$('sk1').value;$('m2').value=m.length?m[0].code:'';$('m3').value=bv;$('m4').value=av===null?'':av;tab(6);asub(1);msg(type)};
+    r.appendChild(b);
+  }
+  var g=el('button',null,'Simpan Log');
+  g.onclick=function(){
+    var d=new Date();
+    LG.push({id:Date.now(),plate:'',car:$('sk1').value.trim()||'(tiada nama)',code:m.length?m[0].code:'-',date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),bv:String(bv),av:av===null?'':String(av)});
+    sv('bh_log',LG);lgShow();g.textContent='Dah simpan';
+  };
+  r.appendChild(g);c.appendChild(r);o.appendChild(c);
+};
+
+function cm(q){
+  q=(q||'').toLowerCase().trim();if(!q)return[];
+  var tk=q.split(/\s+/);
+  return DB.filter(function(x){var h=(x.mk+' '+x.md+' '+x.yr).toLowerCase();return tk.every(function(t){return h.indexOf(t)>-1})}).slice(0,3);
+}
+$('dyb').onclick=function(){
+  var mx=num('dy1'),mn=num('dy2'),bv=num('dy3'),cc=num('dy4'),cl=num('dy5'),soc=num('dy6'),soh=num('dy7'),ir=num('dy8'),o=$('dyo'),T=[],alt=0,bs=0,ratio=null;
+  o.textContent='';
+  function wr(x){if(x>bs)bs=x}
+  if(mx!==null&&mx>=15)alt=3;
+  else if(mn!==null&&mn<13.3)alt=2;
+  else if(mn!==null&&mx!==null)alt=1;
+  if(soh!==null)wr(soh<60?3:(soh<80?2:1));
+  if(cc!==null&&cl)ratio=Math.round(cc/cl*100);
+  if(ratio!==null)wr(ratio<70?3:(ratio<80?2:1));
+  if(ir!==null&&ir>11)wr(2);
+  if(bs===0&&bv!==null&&bv<12.4)wr(2);
+  if(bs===0&&bv!==null)bs=1;
+  if(mx!==null||mn!==null)T.push('Alternator: MAX '+(mx===null?'-':mx)+'V, MIN '+(mn===null?'-':mn)+'V ('+['belum lengkap','lulus','lemah, MIN bawah 13.3V','terlalu tinggi, MAX 15.0V ke atas'][alt]+')');
+  if(mn!==null&&mn>=13.3&&mn<13.6)T.push('Nota: MIN bawah minima handbook hub (13.6V). Pantau.');
+  if(soh!==null)T.push('SOH: '+soh+'% ('+(soh<60?'lemah':soh<80?'sederhana':'baik')+')');
+  if(ratio!==null)T.push('CCA alat '+cc+' / label '+cl+' = '+ratio+'% ('+(ratio<70?'lemah':ratio<80?'sederhana':'baik')+')');
+  else if(cc!==null)T.push('CCA alat: '+cc+' (isi CCA label untuk banding)');
+  if(soc!==null)T.push('SOC: '+soc+'%');
+  if(ir!==null)T.push('Rintangan dalam: '+ir+' mΩ'+(ir>11?' (tak cantik, lebih 11)':''));
+  if(bv!==null)T.push('Voltan bateri: '+bv+'V'+(bv>=13.5?' (enjin hidup atau dicas, SOC boleh nampak tinggi)':''));
+  var v,bad=true,type=0;
+  if(!T.length){o.textContent='Isi sekurang-kurangnya satu bacaan.';return}
+  if(alt===3)v='JANGAN PASANG BATERI BARU DULU. Alternator cas berlebihan.';
+  else if(alt===2&&bs===3){v='ALTERNATOR LEMAH, BATERI PUN LEMAH.';type=2}
+  else if(alt===2){v=bs===1?'BATERI OK, TAPI ALTERNATOR LEMAH.':'ALTERNATOR LEMAH.';type=2}
+  else if(bs===3){v='BATERI LEMAH. CADANG TUKAR.';type=1}
+  else if(bs===2){v='BATERI SEDERHANA. Pantau, atau cas dan test semula.';type=3}
+  else if(alt===1&&bs===1){v='SEMUA OK. TAK PERLU TUKAR.';bad=false}
+  else if(alt===1){v='ALTERNATOR OK. Bateri belum ditest.';bad=false}
+  else if(bs===1){v='BATERI OK. Alternator belum ditest.';bad=false}
+  else v='Bacaan belum lengkap.';
+  var c=el('div','box');
+  c.appendChild(el('span','tag '+(bad?'bad':'ok'),v));
+  var car=$('dy0').value.trim(),txt=(car?car+'\n':'')+v+'\n'+T.join('\n');
+  T.forEach(function(t,i){var d=el('div',null,t);if(!i)d.style.marginTop='10px';c.appendChild(d)});
+  if(alt===2)c.appendChild(el('div','dim','Check tali (belt), wayar dan terminal, lepas tu test alternator semula pada 2000 rpm dengan beban.'));
+  if(bs===3&&alt!==3)c.appendChild(el('div','dim','Kalau tukar bateri, ikut jenis asal (EFB atau AGM jangan turun taraf).'));
+  c.appendChild(el('div','dim','Ingat: ikut handbook hub, tester digital tak boleh sahkan bateri rosak. Untuk keputusan muktamad, guna load tester dan hydrometer.'));
+  var ta=el('textarea');ta.value=txt;c.appendChild(ta);
+  var r=el('div','row2'),m=cm(car);
+  var b1=el('button',null,'Salin');b1.onclick=function(){ta.focus();ta.select()};r.appendChild(b1);
+  if(type){
+    var b2=el('button',null,'Buat mesej');
+    b2.onclick=function(){$('m1').value=car;$('m2').value=m.length?m[0].code:'';$('m3').value=bv===null?'':bv;$('m4').value=mn===null?'':mn;tab(6);asub(1);msg(type)};
+    r.appendChild(b2);
+  }
+  var b3=el('button',null,'Simpan Log');
+  b3.onclick=function(){
+    var d=new Date();
+    LG.push({id:Date.now(),plate:'',car:car||'(tiada nama)',code:m.length?m[0].code:'-',date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),bv:bv===null?'':String(bv),av:mn===null?'':String(mn)});
+    sv('bh_log',LG);lgShow();b3.textContent='Dah simpan';
+  };
+  r.appendChild(b3);c.appendChild(r);o.appendChild(c);
+};
+
+var PR=[
+['1. SAMBUT PELANGGAN',['Tanya: apa masalah, bila mula, bunyi masa start, bila bateri ditukar kali terakhir.','Catat kereta, tahun dan nombor plat.','Pastikan kereta: handbrake tarik, gear N atau P, enjin mati, kunci cabut.']],
+['2. CHECK BATERI',['Tengok bateri: retak, bocor atau kembung? Kalau ya, jangan jumper, terus tukar.','Tengok terminal: karat atau longgar? Ketat dan bersihkan dulu.','Ukur voltan enjin mati. Catat (cth 12.4V).','Test bateri guna Duoyi. Catat SOH, CCA dan rintangan.','Untuk keputusan muktamad: load tester (di bawah beban, bawah 10.0V biasanya rosak) dan hydrometer. Tester digital tak boleh sahkan bateri rosak.']],
+['3. CHECK ALTERNATOR',['Hidupkan enjin (jumper kalau perlu).','Test cas guna Duoyi pada idle, lepas tu 2000 rpm dengan lampu dan aircond. Catat MAX dan MIN.','Lulus kalau MIN 13.3V ke atas dan MAX bawah 15.0V.','Bateri baru tapi cepat habis? Test arus bocor sekali.']],
+['4. KEPUTUSAN',['Masukkan bacaan dalam Alat > Duoyi untuk dapat ringkasan.','Bateri OK dan alternator OK: tak perlu tukar. Terangkan dengan jujur.','Bateri separuh: cas dulu dan test semula.','Bateri lemah, alternator OK: cadang tukar.','Alternator lemah: check alternator dulu, jangan tukar bateri sahaja.','Alternator 15.0V ke atas: jangan pasang bateri baru dulu.']],
+['5. CAKAP DENGAN PELANGGAN (SEBELUM TUKAR)',['Tunjuk bacaan kat skrin alat.','Terangkan ringkas kenapa kena tukar. Boleh guna Alat > Mesej.','Beritahu harga dan warranty ikut polisi kedai. Jangan janji benda yang kau tak pasti.','Dapatkan persetujuan pelanggan sebelum mula.','Tak pasti atau pelanggan nak naik taraf? Tanya senior.']],
+['6. PILIH BATERI',['Cari kereta dalam tab Kereta, dan banding dengan kod pada bateri lama.','Kod saiz sama, L atau R sama, jenis tak turun taraf (EFB atau AGM kekal).','Ukur bateri baru: kena 12.6V ke atas.','Pastikan muat tapak dan bracket.']],
+['7. CABUT BATERI LAMA',['Pakai sarung tangan dan cermin mata. Tutup semua suis, cabut kunci.','Buka bonnet. Pastikan pintu kereta tidak tutup rapat (elak pintu auto-lock).','Cabut negatif (-) dulu, lepas tu positif (+).','Buka bracket dan angkat bateri (berat 10-20kg, bengkokkan lutut).','Gosok terminal dan cuci tapak bateri.']],
+['8. PASANG BATERI BARU',['Letak bateri, pastikan terminal + dan - di sebelah yang betul.','Pasang bracket, ketat tapi jangan terlalu kuat.','Pasang positif (+) dulu, lepas tu negatif (-) last.','Ketat terminal dan sapu sikit grease. Pastikan tiada alat atas bateri.']],
+['9. TEST SELEPAS PASANG',['Hidupkan enjin, pastikan hidup elok.','Test cas alternator semula dan catat.','Test bateri baru dengan Duoyi.','Tiada lampu amaran kat dashboard. Kereta start-stop atau Euro: tanya senior pasal register bateri.','Radio, jam atau tetapan lain reset? Betulkan atau bagitahu pelanggan.','Tulis tarikh pada bateri dan simpan dalam Log.']],
+['10. BAGITAHU PELANGGAN (LEPAS SIAP)',['Bateri baru: kod dan jenis. Tunjuk bacaan sebelum dan selepas.','Warranty ikut polisi kedai. Minta pelanggan simpan resit.','Bateri lama: ikut polisi kedai (bawa balik atau tinggal).','Elak tinggal lampu atau aksesori hidup masa enjin mati.','Kereta jarang guna: hidupkan dan drive 20-30 minit sekali-sekala.','Radio atau jam mungkin reset, itu normal lepas tukar bateri.','Kalau bateri cepat habis lagi: datang semula, kita check alternator dan arus bocor.','Cadang semak bateri berkala, contohnya setiap 6 bulan atau bila enjin start berat.']],
+['11. SOP HUB LEPAS JUAL',['Tampal sticker warranty atas bateri dan tulis tarikh beli.','Bateri bukan baru: tulis "2nd Hand" dan tarikh beli.','Buka atau print resit untuk pelanggan (kutip wang).','Tampal reminder sticker dalam kereta pelanggan.','Ambil gambar dengan pelanggan selepas pasang dan post dalam group.','Minta Google review.']]
+];
+function prCnt(){var a=document.querySelectorAll('#pr input'),n=0;for(var i=0;i<a.length;i++)if(a[i].checked)n++;$('prc').textContent=n+' / '+a.length+' langkah siap'}
+function prShow(){
+  var c=$('pr');c.textContent='';
+  PR.forEach(function(p){
+    var b=el('div','box');b.appendChild(el('div','car',p[0]));
+    p[1].forEach(function(t){
+      var l=el('label','ck'),i=document.createElement('input');i.type='checkbox';i.onchange=prCnt;
+      l.appendChild(i);l.appendChild(el('span',null,t));b.appendChild(l);
+    });
+    c.appendChild(b);
+  });
+  prCnt();
+}
+$('prb1').onclick=function(){$('prf').className='';$('prl').className='hide';$('prb1').className='on';$('prb2').className=''};
+$('prb2').onclick=function(){$('prf').className='hide';$('prl').className='';$('prb2').className='on';$('prb1').className=''};
+$('prr').onclick=prShow;
+
+var W=[
+['Voltec EVO',[['MF','18 bulan [30,000 KM]','12 bulan [20,000 KM]'],['EFB','12 bulan [30,000 KM]','9 bulan [20,000 KM]'],['AGM','18 bulan [40,000 KM]','12 bulan [30,000 KM]']]],
+['Voltec PRO',[['MF','15 bulan [25,000 KM]','9 bulan [20,000 KM]']]],
+['Voltec Hybrid',[['WET','12 bulan [20,000 KM]','6 bulan [20,000 KM]']]],
+['Century MF12',[['MF','12 bulan [25,000 KM]','6 bulan [20,000 KM]']]],
+['Century',[['MF','12 bulan [25,000 KM]','6 bulan [20,000 KM]'],['WET','12 bulan [20,000 KM]','6 bulan [20,000 KM]']]],
+['Amaron',[['MF','12 bulan [25,000 KM]','6 bulan [20,000 KM]'],['EFB','12 bulan [25,000 KM]','6 bulan [20,000 KM]']]],
+['Varta',[['MF','12 bulan [25,000 KM]','6 bulan [20,000 KM]'],['EFB','12 bulan [25,000 KM]','6 bulan [20,000 KM]'],['AGM','12 bulan [30,000 KM]','6 bulan [25,000 KM]']]]
+];
+var wB=0,wT=0,wE=0;
+function wShow(){
+  var b=$('wb'),t=$('wt'),o=$('wo');b.textContent='';t.textContent='';o.textContent='';
+  W.forEach(function(x,i){var k=el('button',i===wB?'on':null,x[0]);k.onclick=function(){wB=i;wT=0;wShow()};b.appendChild(k)});
+  W[wB][1].forEach(function(r,i){var k=el('button',i===wT?'on':null,r[0]);k.onclick=function(){wT=i;wShow()};t.appendChild(k)});
+  $('wp').className=wE===0?'on':'';$('wd').className=wE===1?'on':'';
+  var r=W[wB][1][wT];
+  o.appendChild(el('div','car',W[wB][0]+' '+r[0]+' ('+(wE?'Diesel':'Petrol')+')'));
+  var c=el('div','code',r[wE+1]);c.style.marginTop='8px';c.style.fontSize='28px';o.appendChild(c);
+  o.appendChild(el('div','dim','Ikut poster. Semak syarat tuntutan dengan senior.'));
+}
+$('wp').onclick=function(){wE=0;wShow()};
+$('wd').onclick=function(){wE=1;wShow()};
+(function(){
+  var tb=$('wtbl'),h=document.createElement('tr');
+  ['Jenama','Petrol','Diesel'].forEach(function(x){var d=document.createElement('td');d.textContent=x;h.appendChild(d)});
+  tb.appendChild(h);
+  W.forEach(function(x){x[1].forEach(function(r){
+    var tr=document.createElement('tr');
+    [x[0]+' '+r[0],r[1],r[2]].forEach(function(v){var d=document.createElement('td');d.textContent=v;tr.appendChild(d)});
+    tb.appendChild(tr);
+  })});
+})();
+
+var TIER=['WET','MF','EFB','AGM'],UP={j:1,e:0,c:[0,0,0]};
+var CH=['Aksesori banyak (audio, dashcam, lampu tambahan)','Trip pendek / kerap start-stop','Jarang guna'];
+var FAM={'NS40ZL':['40B19L','44B19L','46B20L','50B20L','55B20L'],'NS60L':['46B24L','55B24L','60B24L','65B24L']};
+function upDraw(){
+  var j=$('upj');j.textContent='';
+  TIER.forEach(function(t,i){var b=el('button',i===UP.j?'on':null,t);b.onclick=function(){UP.j=i;upDraw()};j.appendChild(b)});
+  $('upp').className=UP.e===0?'on':'';$('upd').className=UP.e===1?'on':'';
+  var c=$('upc');c.textContent='';
+  CH.forEach(function(t,i){var b=el('button','opt'+(UP.c[i]?' on':''),(UP.c[i]?'[x] ':'[ ] ')+t);b.onclick=function(){UP.c[i]=UP.c[i]?0:1;upDraw()};c.appendChild(b)});
+}
+$('upp').onclick=function(){UP.e=0;upDraw()};
+$('upd').onclick=function(){UP.e=1;upDraw()};
+$('upb').onclick=function(){
+  var o=$('upo');o.textContent='';
+  var m=cm($('up1').value),x=m.length?m[0]:null,cur=UP.j,bx=el('div','box');
+  function add(t,c){var d=el('div',c||null,t);d.style.marginTop='8px';bx.appendChild(d)}
+  if(x){
+    bx.appendChild(el('div','car',x.mk+' '+x.md+' ('+(x.yr||'-')+')'));
+    add('Saiz asal: '+x.code+(x.alt?' / '+x.alt:''));
+    if(/M42|ECO IDLE/i.test(x.code+' '+(x.note||''))){if(cur<2)cur=2;add('Kereta ni guna Eco Idle / start-stop. Minimum EFB, jangan turun taraf.','dim')}
+  } else {
+    bx.appendChild(el('div','car','Cadangan umum'));
+    add('Kereta tak jumpa dalam app. Guna kod pada bateri lama.','dim');
+  }
+  var fam=x?FAM[x.code]:null;
+  if(fam)add('NAIK KAPASITI (saiz sama): '+fam.join(', ')+'. Nombor lebih besar = kapasiti lebih tinggi. Semak muat tapak dan terminal L/R.');
+  else if(x)add('NAIK KAPASITI: guna kod '+x.code+' yang sama, pilih CCA lebih tinggi. Senarai setara untuk kod ni belum ada dalam app.');
+  var up=TIER.slice(cur+1);
+  add(up.length?'NAIK JENIS: dari '+TIER[cur]+' ke '+up.join(' atau ')+'.':'Dah jenis paling tinggi (AGM). Naik taraf: kapasiti atau CCA lebih tinggi, atau jenama dengan warranty lebih panjang.');
+  TIER.forEach(function(tn,t){
+    if(t<cur)return;
+    var s=[];
+    W.forEach(function(w){w[1].forEach(function(r){if(r[0]===tn)s.push(w[0]+': '+r[UP.e+1])})});
+    if(!s.length)return;
+    add(tn+(t===cur?' (jenis sekarang)':' (naik taraf)')+' - warranty ikut poster ('+(UP.e?'diesel':'petrol')+'):');
+    s.forEach(function(z){var d=el('div','dim','  '+z);bx.appendChild(d)});
+  });
+  if(UP.c[0])add('Beban elektrik tinggi: pilih CCA dan kapasiti lebih tinggi, dan jenis EFB atau AGM.');
+  if(UP.c[1])add('Trip pendek: bateri susah penuh. EFB atau AGM biasanya lebih tahan cas separa.');
+  if(UP.c[2])add('Jarang guna: bateri mudah kosong. AGM biasanya lebih tahan kosong sendiri. Cadang hidupkan kereta dan drive 20-30 minit sekali-sekala.');
+  add('Semak muat tapak, terminal L/R dan stok sebenar hub. Naik ke AGM pada kereta tanpa start-stop: tanya senior dulu.','dim');
+  o.appendChild(bx);
+};
+
+var DESC=['Bateri air, murah, kena semak paras air.','Tak perlu dijaga, sesuai guna biasa.','Lebih tahan untuk trip pendek dan start-stop.','Paling tahan, sesuai kereta banyak elektronik atau start-stop.'];
+function best(tn,e){var b=null,bm=-1;W.forEach(function(w){w[1].forEach(function(r){if(r[0]===tn){var mo=parseInt(r[e+1],10);if(mo>bm){bm=mo;b=w[0]+' ('+r[e+1]+')'}}})});return b}
+$('upb').onclick=function(){
+  var o=$('upo');o.textContent='';
+  var m=cm($('up1').value),x=m.length?m[0]:null,base=UP.j,e=UP.e;
+  if(x&&/M42|ECO IDLE/i.test(x.code+' '+(x.note||'')))base=Math.max(base,2);
+  var tiers=[],seen={};
+  [base,base+1,3].forEach(function(t){if(t<=3&&!seen[t]){seen[t]=1;tiers.push(t)}});
+  var anyC=UP.c[0]||UP.c[1]||UP.c[2],rec=anyC?Math.min(1,tiers.length-1):0;
+  var name=x?x.mk+' '+x.md:'kereta abang';
+  var head=el('div','box');head.appendChild(el('div','car',name));
+  if(x)head.appendChild(el('div','dim','Saiz bateri: '+x.code+(x.alt?' / '+x.alt:'')));
+  head.appendChild(el('div','dim',tiers.length>1?'Ada '+tiers.length+' pilihan. Terangkan satu-satu kat pelanggan.':'Dah jenis paling tinggi.'));
+  o.appendChild(head);
+  var s='Untuk '+name+', ada '+tiers.length+' pilihan bateri. ';
+  tiers.forEach(function(t,i){
+    var b=el('div','box'),bw=best(TIER[t],e);
+    var lab=tiers.length===1?'PALING TAHAN':(i===0?'GANTI SAMA':(i===tiers.length-1?'PALING TAHAN':'NAIK TARAF'));
+    b.appendChild(el('div','dim',(i+1)+'. '+lab+(i===rec&&tiers.length>1?'  (cadangan)':'')));
+    b.appendChild(el('div','car',TIER[t]));
+    b.appendChild(el('div',null,DESC[t]));
+    
+    var pr=x?pobj(TIER[t],x.code,x.alt):[],mnp=null;
+    if(pr.length){
+      mnp=Math.min.apply(null,pr.map(function(r){return r.r}));
+      
+      pr.forEach(function(r){var d=el('div',null,r.s+' '+r.c+': RM'+fmt(r.r)+'  |  warranty '+pwe(r,e)+(hM?'  (ahli RM'+fmt(r.m)+')':''));d.style.marginTop='6px';b.appendChild(d)});
+      b.appendChild(el('div','dim','Harga runcit ikut senarai Jul 2024. Semak dengan hub.'));
+    } else {W.forEach(function(w){w[1].forEach(function(r){if(r[0]===TIER[t])b.appendChild(el('div','dim',w[0]+' '+r[0]+': warranty '+r[e+1]))})});if(x)b.appendChild(el('div','dim','Harga tak ada dalam senarai Voltec untuk saiz ni. Tanya hub.'))}
+    if(i>0&&x&&FAM[x.code])b.appendChild(el('div','dim','Atau naik kapasiti: '+FAM[x.code].join(', ')));
+    o.appendChild(b);
+    s+=(i+1)+') '+TIER[t]+': '+DESC[t]+' '+pr.map(function(r){return r.s+' RM'+fmt(r.r)+' (warranty '+pwe(r,e)+').'}).join(' ')+' ';
+  });
+  if(tiers.length>1)s+='Abang guna kereta untuk apa selalunya? Saya cadang pilihan '+(rec+1)+'.';
+  var sb=el('div','box');sb.appendChild(el('div',null,'AYAT UNTUK PELANGGAN'));
+  var ta=el('textarea');ta.value=s;sb.appendChild(ta);
+  var cb=el('button',null,'Pilih semua');cb.style.marginTop='8px';cb.onclick=function(){ta.focus();ta.select()};sb.appendChild(cb);
+  sb.appendChild(el('div','dim','Harga dan stok semak dengan hub. Pastikan muat tapak dan terminal L/R.'));
+  o.appendChild(sb);
+};
+
+var PL=[
+'Voltec Pro|12 bulan|40B19L|NS40ZL|129|200','Voltec Pro|12 bulan|50B24L/R|NS60|150|230','Voltec Pro|12 bulan|75D26L/R|NS70|213|325','Voltec Pro|12 bulan|75D23L|55D23L|213|320','Voltec Pro|12 bulan|DIN55L/R|DIN55|207|305','Voltec Pro|12 bulan|DIN74L|DIN66L|286|385','Voltec Pro|12 bulan|DIN80L||340|495','Voltec Pro|12 bulan|DIN100L||362|530',
+'Voltec Pro|6 bulan|105D31L/R|N70Z|278|395','Voltec Pro|6 bulan|N100||344|490','Voltec Pro|6 bulan|N120||418|690','Voltec Pro|6 bulan|N150||483|820','Voltec Pro|6 bulan|N200||629|1080','Voltec Pro|6 bulan|DINB||595|880',
+'Voltec Evo JIS|18 bulan|50B19L|NS40ZL|151|255','Voltec Evo JIS|18 bulan|65B24L/R|NS60|174|295','Voltec Evo JIS|18 bulan|95D26L|NS70L|249|415','Voltec Evo JIS|18 bulan|95D23L|55D23L|249|415','Voltec Evo JIS|9 bulan|125D31L/R||326|480',
+'Voltec Evo DIN|18 bulan|DIN50L|DIN45L|238|380','Voltec Evo DIN|18 bulan|DIN65R|DIN55R 56565|249|410','Voltec Evo DIN|18 bulan|DIN65L|DIN55L 56559|249|410','Voltec Evo DIN|18 bulan|DIN75L|DIN66L 57539|334|510','Voltec Evo DIN|18 bulan|DIN85L|DIN80L 58539|408|580','Voltec Evo DIN|18 bulan|DIN100L|60044|450|650',
+'Voltec Evo EFB|12 bulan|60B20L/R|M42L/R|231|340','Voltec Evo EFB|12 bulan|115D23L|Q85|376|520','Voltec Evo EFB|12 bulan|130D26L|S95|429|550',
+'Voltec Evo AGM|18 bulan|DIN70L|LN3 AGM DIN66L|668|870','Voltec Evo AGM|18 bulan|DIN80L|LN4 AGM DIN80L|774|990','Voltec Evo AGM|18 bulan|DIN100L|LN5 AGM DIN100L|880|1090',
+'Voltec Hybrid WET|12 bulan|NS40ZL||126|185','Voltec Hybrid WET|12 bulan|NS60L/R||146|200','Voltec Hybrid WET|12 bulan|NS70L/R||206|285','Voltec Hybrid WET|12 bulan|55D23L||206|285','Voltec Hybrid WET|12 bulan|DIN55L/R||201|285',
+'Voltec Hybrid WET|6 bulan|NX120-7/L||270|370','Voltec Hybrid WET|6 bulan|N100||323|425','Voltec Hybrid WET|6 bulan|N120||387|490','Voltec Hybrid WET|6 bulan|N150||450|590','Voltec Hybrid WET|6 bulan|N200||609|790','Voltec Hybrid WET|6 bulan|DINB||572|650'
+].map(function(l){var p=l.split('|');return{s:p[0],w:p[1],c:p[2],a:p[3],m:parseFloat(p[4]),r:parseFloat(p[5])}});
+var hM=false,TSR={WET:['Voltec Hybrid WET'],MF:['Voltec Pro','Voltec Evo JIS','Voltec Evo DIN'],EFB:['Voltec Evo EFB'],AGM:['Voltec Evo AGM']};
+function nk(s){return (s||'').toUpperCase().replace(/[\s\/()\-]/g,'')}
+function fmt(n){return n%1===0?String(n):n.toFixed(2)}
+function pm(k,q){if(q.length<3)return false;if(k.indexOf(q)>-1)return true;var s=q.replace(/(ZL|L|R)$/,'');return s.length>=3&&k.indexOf(s)>-1}
+function pfor(tn,code,alt){
+  var out=[],qs=[code,alt].filter(Boolean).map(nk);
+  PL.forEach(function(r){if(TSR[tn].indexOf(r.s)<0)return;var k=nk(r.c+r.a);if(qs.some(function(q){return pm(k,q)}))out.push(r.s+' '+r.c+': RM'+fmt(r.r))});
+  return out;
+}
+function hrShow(){
+  var raw=$('hr1').value,o=$('hro');o.textContent='';
+  $('hrm').textContent=hM?'Sorok harga ahli':'Tunjuk harga ahli';
+  $('hrn').textContent=hM?'Harga ahli kelihatan. Jangan tunjuk pelanggan.':'';
+  var qs=[],n0=nk(raw);if(n0)qs.push(n0);
+  cm(raw).forEach(function(c){qs.push(nk(c.code));if(c.alt)qs.push(nk(c.alt))});
+  if(!qs.length){o.appendChild(el('div','dim','Taip kod bateri atau nama kereta.'));return}
+  var rows=PL.filter(function(r){var k=nk(r.c+r.a);return qs.some(function(q){return pm(k,q)})});
+  if(!rows.length){o.appendChild(el('div','box','Tak jumpa harga untuk kod ni dalam senarai.'));return}
+  var last='';
+  rows.forEach(function(r){
+    if(r.s!==last){last=r.s;var h=el('div','dim',r.s.toUpperCase());h.style.margin='12px 0 6px';o.appendChild(h)}
+    var b=el('div','box');
+    b.appendChild(el('div','car',r.c+(r.a?'  ('+r.a+')':'')));
+    b.appendChild(el('div',null,'Runcit: RM'+fmt(r.r)));
+    if(hM)b.appendChild(el('div','dim','Ahli: RM'+fmt(r.m)));
+    b.appendChild(el('div','dim','Warranty '+r.w));
+    o.appendChild(b);
+  });
+}
+function pobj(tn,code,alt){var qs=[code,alt].filter(Boolean).map(nk),out=[];PL.forEach(function(r){if(TSR[tn].indexOf(r.s)<0)return;var k=nk(r.c+r.a);if(qs.some(function(q){return pm(k,q)}))out.push(r)});return out}
+function pall(code,alt){var qs=[code,alt].filter(Boolean).map(nk);return PL.filter(function(r){var k=nk(r.c+r.a);return qs.some(function(q){return pm(k,q)})})}
+var SRW={'Voltec Pro':['Voltec PRO','MF'],'Voltec Evo JIS':['Voltec EVO','MF'],'Voltec Evo DIN':['Voltec EVO','MF'],'Voltec Evo EFB':['Voltec EVO','EFB'],'Voltec Evo AGM':['Voltec EVO','AGM'],'Voltec Hybrid WET':['Voltec Hybrid','WET']};
+function pwe(r,e){var m=SRW[r.s],o=null;if(m)W.forEach(function(w){if(w[0]===m[0])w[1].forEach(function(t){if(t[0]===m[1])o=t})});return o?o[e+1]:'tanya hub'}
+function codeSearch(raw,out){
+  var q=norm(raw),prc=PL.filter(function(r){return pm(nk(r.c+r.a),q)}),cars=DB.filter(function(c){return norm(c.code).indexOf(q)>-1||norm(c.alt).indexOf(q)>-1});
+  if(prc.length){var pb=el('div','box');pb.appendChild(priceBox(prc));out.appendChild(pb)}
+  if(cars.length){out.appendChild(el('div','dim',cars.length+' kereta guna kod ni'));cars.slice(0,40).forEach(function(c){out.appendChild(card(c,true))})}
+  if(!prc.length&&!cars.length)out.appendChild(el('div','box','Tak jumpa kereta atau kod ni. Cuba taip model je, atau tambah kereta kat tab Stok.'));
+}
+function pw(r){
+  var m=SRW[r.s],o=null;
+  if(m)W.forEach(function(w){if(w[0]===m[0])w[1].forEach(function(t){if(t[0]===m[1])o=t})});
+  return o?o[1]+' petrol, '+o[2]+' diesel':'tanya hub';
+}
+function priceBox(rows){
+  var d=el('div','pbox');d.appendChild(el('div','dim','HARGA RUNCIT (senarai Jul 2024, warranty ikut poster)'));
+  rows.forEach(function(r){d.appendChild(el('div',null,r.s+' '+r.c+': RM'+fmt(r.r)+'  (warranty '+pw(r)+')'+(hM?'  ahli RM'+fmt(r.m):'')))});
+  if(hM)d.appendChild(el('div','dim','Harga ahli kelihatan. Jangan tunjuk pelanggan.'));
+  return d;
+}
+var HMB=[];
+function hmTxt(){HMB.forEach(function(b){b.textContent=hM?'Sorok harga ahli':'Harga ahli'})}
+function mkChips(id,list,inp,fn){
+  var c=$(id);
+  list.forEach(function(t){var b=el('button',null,t);b.onclick=function(){$(inp).value=t;fn()};c.appendChild(b)});
+  var h=el('button',null,'Harga ahli');h.onclick=function(){hM=!hM;hmTxt();s1();s2()};HMB.push(h);c.appendChild(h);
+}
+mkChips('ch1',['myvi','axia','bezza','saga','vios','city','accord','hilux','NS40ZL','NS60L','55D23L'],'q1',s1);
+mkChips('ch2',['NS40ZL','NS60L','55D23L','75D23L','NS70','N70','M42L'],'q2',s2);
+
+var SOP=[
+['Had bacaan rasmi (handbook)',['Bateri penuh: lebih 12.6V.','Load tester, bateri di bawah beban: bawah 10.0V = biasanya bateri rosak.','Load tester, sistem pengecas (enjin hidup): lebih 13.0V.','Alternator: minima 13.6V, maksima 14.8V hingga 15.0V.','Tester digital: OHM lebih 11 = tak cantik.','SOC bawah 12.6V = bateri kurang charge.'],'Tester digital (Duoyi) tak boleh sahkan bateri rosak. Ia untuk check charging dan voltan. Untuk sahkan, guna load tester dan hydrometer.'],
+['Hydrometer (cek acid)',['1.10 - 1.16: tak ada charge (voltan bawah 12.6V).','1.18 - 1.24: tak cukup charge (voltan bawah 12.6V).','1.26 - 1.30: full charge (voltan lebih 12.6V).'],'Hydrometer perlukan akses ke sel bateri, jadi untuk bateri jenis air (WET). Bateri MF tertutup tak boleh dibuka.'],
+['Alat kerja (toolset)',['Spanar dan T box: ikat dan buka nut.','Battery tester: check bateri.','Jump start cable: jumpstart bateri.','Screwdriver: ikat dan buka screw.','Cutter: potong clip atau wired.','Alen key: ikat atau longgarkan screw.']],
+['Cara cas bateri (hub)',['Pastikan semua suis ditutup (OFF).','Sambung kabel hitam (-) charger ke terminal negatif (-) bateri, kabel merah (+) ke terminal positif (+).','Pilih atau pusing ke kuantiti bateri yang perlu dicas (12V = 1 biji, 24V = 2 biji).','Buka suis (ON).','Pusing Amp ke 1/2/3.','Biar bateri dicas sekurang-kurangnya 1 jam dan cek bateri.'],'Bahagian charger: butang ON/OFF, Amp, kuantiti bateri, terminal positif (merah), terminal negatif, main fuse.',1],
+['Pemasangan bateri (SOP hub)',['Buka bonnet kereta.','Start engine.','Pastikan pintu kereta tidak tutup rapat (elak pintu auto-lock).','Buka bracket.','Buka terminal negatif (-) dulu, lepas itu positif (+).','Sebelum tukar bateri, gosok terminal dan cuci tapak bateri.','Pasang terminal positif (+) dulu, lepas itu negatif (-).','Pasang bracket.','Check alternator.'],'Handbook tulis "Start engine" di langkah 2. Tak jelas sama ada enjin kekal hidup masa cabut terminal. Tanya senior hub supaya kau ikut cara yang betul.',1],
+['Proses jual bateri',['Tampal sticker warranty atas bateri.','Buka atau print resit untuk pelanggan (kutip wang).','Tampal reminder sticker dalam kereta pelanggan.','Pemasangan bateri.','Ambil gambar dengan pelanggan selepas pasang dan post dalam group.','Minta Google review.'],'Sambut pelanggan, rekomen bateri yang sesuai. Check bateri lama hanya kalau pelanggan minta, tak wajib sebelum beli. Bateri baru: tampal sticker warranty dan tulis tarikh beli. Bukan baru: tulis "2nd Hand" dan tarikh beli.',1],
+['Proses claim waranti',['Kenalpasti bukti pembelian, tempoh waranti dan fizikal bateri (kalau tak ok, reject claim).','Test bateri dengan load tester dan hydrometer (kalau cukup cas, pulangkan bateri dan terangkan sebab).','Cas bateri dan bagi Charging Resit kepada pelanggan.','Lepas cas, kalau cukup cas, pulangkan bateri kepada pelanggan.','Kalau tak cukup cas, hantar mesej dalam Stock Issue Group untuk dapatkan kebenaran waranti.','Lepas dapat kebenaran, ganti bateri baru dan bagi Cash Sales Resit atau key in system.'],'Carta alir handbook: semak bukti beli (resit atau sticker warranty). Dalam waranti? Kalau tak, claim ditolak. Bateri rosak fizikal atau paras air? Kalau tak, test dengan load tester dan hydrometer. Bahagian akhir carta tak jelas dalam gambar.',1],
+['Selling point jenama',['INDIGO: high spec, buatan Korea. Warranty 15 bulan.','CENTURY MF12: branded, tropicalized, heavy duty. Warranty ikut poster: 12 bulan (petrol).','VOLTEC: harga berpatutan, teknologi Jerman.','GEPRO: teknologi Jepun, harga berpatutan.','CENTURY WET: branded, kurang makan air (tahan lama).'],'Warranty ikut poster kedai. Handbook lama tulis Century MF12 15 bulan, tapi poster tulis 12 bulan (petrol). Indigo dan Gepro tak ada dalam poster, jadi belum ada warranty dan harga dalam app.'],
+['Skrip bila pelanggan masuk',['Pergi dekat pelanggan (JANGAN DUDUK TEMPAT ASAL SAJA).','Senyum dan beri salam.','Tanya "Apa boleh bantu?" dengan lemah lembut.','Keluarkan bateri dalam kotak bila rekomen atau jawab soalan pelanggan.'],null,1],
+['Pelanggan berulang dan tambah sales',['Beri pengetahuan bateri.','Tolong pelanggan gosok kepala bateri.','Free checking air bateri (3-6 bulan).','Bina hubungan dengan pelanggan (borak).','Edar flyers sekeliling branch.','Share FB post dalam komuniti group kawasan branch.','Post dalam FB Marketplace.','Kumpul Google Review yang rating bagus.']],
+['Baucar diskaun',['Nilai RM10, sah hingga 31/12/2027.','Untuk walk-in dan delivery, mana-mana cawangan BateriHub.','Pembelian bateri kereta baru sahaja. Guna sekali.','Tiada nilai tunai dan tak boleh dipindah.','Tak boleh gabung dengan tawaran atau promosi lain.'],'Dibaca daripada gambar baucar, semak baucar sebenar. Hubungi 1700-81-6081.']
+];
+function sopShow(){
+  var c=$('sop');c.textContent='';
+  SOP.forEach(function(s,i){
+    var d=document.createElement('details');d.className='box';if(i===0)d.open=true;
+    var sm=document.createElement('summary');sm.textContent=s[0];d.appendChild(sm);
+    var l=document.createElement(s[3]?'ol':'ul');
+    s[1].forEach(function(t){var li=document.createElement('li');li.textContent=t;l.appendChild(li)});
+    d.appendChild(l);
+    if(s[2]){var n=el('div','dim',s[2]);d.appendChild(n)}
+    c.appendChild(d);
+  });
+}
+
+qzStart();fcShow();lnShow(false);lgShow();tsShow(0);prShow();wShow();upDraw();sopShow();
+$("dc").oninput=dec;
+s1();s2();s3();
+</script>
+</body>
+</html>
